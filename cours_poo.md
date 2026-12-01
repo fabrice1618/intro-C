@@ -74,7 +74,7 @@ Concrètement, un objet est :
 
 Un objet est créé à partir d’un modèle appelé **classe**. Chaque objet créé à partir de cette classe est une **instance** de la classe en question.
 
-Un objet posséde une identité qui permet de distinguer un objet d’un autre objet (son nom, une adresse mémoire).
+Un objet possède une identité qui permet de distinguer un objet d’un autre objet (son nom, une adresse mémoire).
 
 ```C
 Point point; // instance de la classe Point
@@ -148,12 +148,12 @@ point.afficher(); // provoque l’appel de la méthode afficher() de la classe P
 
 ### A6 - Notion de surdéfinition (ou surcharge)
 
-Il est généralement conseillé d’attribuer des noms distincts à des fonctions différentes. Cependant, lorsque des fonctions effectuent la même tache sur des objets de type différent, il peut être pratique de leur attribuer des noms identiques. L’utilisation d’un même nom pour des fonctions (ou méthodes)
+Il est généralement conseillé d’attribuer des noms distincts à des fonctions différentes. Cependant, lorsque des fonctions effectuent la même tâche sur des objets de type différent, il peut être pratique de leur attribuer des noms identiques. L’utilisation d’un même nom pour des fonctions (ou méthodes)
 s’appliquant à des types différents est nommée **surcharge**.
 
 Une surdéfinition (ou surcharge) permettra donc d’utiliser plusieurs méthodes qui portent le même nom au sein d’une même classe avec une _signature différente_. Le type de retour ne fait pas partie de la signature d'une fonction (ou d'une méthode). La surcharge ne peut donc s'appliquer que sur le type et/ou le nombre des paramètres.
 
-Ceci est possible uniquement en C++(pas en C).
+Ceci est possible uniquement en C++ (pas en C).
 
 ```C
 // Un seul nom au lieu de print_int, print_float, ...
@@ -187,7 +187,7 @@ void print( float a)
 
 ### B1 - Construction d’objets
 
-Pour créer des objets à partir d’une classe , il faut un constructeur.
+Pour créer des objets à partir d’une classe, il faut un constructeur.
 
 - Un constructeur est chargé d’initialiser un objet de la classe.
 - Il est appelé **automatiquement** au moment de la création de l’objet.
@@ -196,7 +196,7 @@ Pour créer des objets à partir d’une classe , il faut un constructeur.
 - Il peut y avoir plusieurs constructeurs pour une même classe.
 - Le constructeur n’a jamais de type de retour.
 
-Le code C++ ci-dessus correspond à la déclaration de la classe Point. Il doit être écrit dans un fichier header Point.h
+Le code C++ ci-dessous correspond à la déclaration de la classe Point. Il doit être écrit dans un fichier header Point.h
 
 ```C
 // Point.h
@@ -216,7 +216,7 @@ Il faut ensuite définir ce constructeur afin qu’il initialise tous les attrib
 
 On doit faire précéder chaque méthode de **Point::** pour préciser au compilateur que ce sont des membres de la classe Point.
 
-Le mot clé "this" permet de désigner l'adresse de l'objet sur laquel le la fonction membre a été appelée. On peut parlerd d'auto-pointeur car l'objet s'auto-désigne (sans connaître son propre nom). 
+Le mot clé "this" permet de désigner l'adresse de l'objet sur lequel la fonction membre a été appelée. On peut parler d'auto-pointeur car l'objet s'auto-désigne (sans connaître son propre nom). 
 
 
 ```C
@@ -256,15 +256,15 @@ public:
 Il est possible d’instancier des objets Entier de la manière suivante :
 
 ```C
-Entier e1;
+Entier e1(0);
 e1.affiche(); // affiche 0
 
 int i = 1;
 Entier e2 = i;
 e2.affiche(); // affiche 1
 
-Entier e3 = ’1’;
-e3.affiche(); // affiche 49 (le code ascii de ’1’)
+Entier e3 = '1';
+e3.affiche(); // affiche 49 (le code ascii de '1')
 ```
 
 L’instanciation de l’objet e2 est réalisée à partir d’une conversion implicite car i est du même type que le paramètre e du constructeur. Il faut retenir qu’il peut donc y avoir un transtypage implicite au moment de la création d’objets. 
@@ -302,18 +302,18 @@ int i = 1;
 Entier e2 = i; // erreur i n’est pas un type Entier
 e2.affiche();
 
-Entier e3 = ’1’; // erreur ’1’ n’est pas un type Entier
+Entier e3 = '1'; // erreur '1' n’est pas un type Entier
 e3.affiche();
 
 afficher(i); // erreur i n’est pas un type Entier
-afficher(’5’); // erreur ’5’ n’est pas un type Entier
+afficher('5'); // erreur '5' n’est pas un type Entier
 ```
 
-Un type scalaire désigne un type destiné à contenir une valeur atomique (qui n'est pas un type composé). Un entier(int), un nombre flottant(float ou double)sont des valeurs atomiques. Un tableau, une structure ou une classes ont des types composés et ne sont donc pas atomiques.
+Un type scalaire désigne un type destiné à contenir une valeur atomique (qui n'est pas un type composé). Un entier (int), un nombre flottant (float ou double) sont des valeurs atomiques. Un tableau, une structure ou une classe sont des types composés et ne sont donc pas atomiques.
 
 ### B2 - Constructeur par défaut
 
-Si vous essayer de créer un objet sans lui fournir une abscisse x et une ordonnée y, vous obtiendrez le message d’erreur suivant :
+Si vous essayez de créer un objet sans lui fournir une abscisse x et une ordonnée y, vous obtiendrez le message d’erreur suivant :
 
 erreur: no matching function for call to Point::Point()
 
@@ -333,7 +333,7 @@ Point::Point() // Sans aucun paramètre!
 
 Le langage C++ offre la possibilité d’avoir des valeurs par défaut pour les paramètres d’une fonction (ou d’une méthode), qui peuvent alors être sous-entendus au moment de l’appel.
 
-Cette possibilité, permet d’écrire qu’un seul constructeur profitant du mécanisme de valeur par défaut :
+Cette possibilité permet de n’écrire qu’un seul constructeur profitant du mécanisme de valeur par défaut :
 
 ```C
 // Déclaration d’un constructeur (par défaut) de la classe Point
@@ -360,8 +360,8 @@ Point p3(5); // x=5 et valeur par défaut pour y
 
 Un meilleur moyen d’affecter des valeurs aux données membres de la classe lors de la construction est la liste d’initialisation.
 
-La liste d'initialisation permet d'utiliser le constructeur de chaque donnée membre, et ainsi d'éviter une affectation après coup. la liste d'initialisation doit être utilisée pour certains objets qui ne peuvent pas
-être contruits par défaut: c'est le cas des références et des objets constants.La liste d'initialisation est aussi utilisée pour appeler le constructeur d'une classe parente en cas d'héritage.
+La liste d'initialisation permet d'utiliser le constructeur de chaque donnée membre, et ainsi d'éviter une affectation après coup. La liste d'initialisation doit être utilisée pour certains objets qui ne peuvent pas
+être construits par défaut: c'est le cas des références et des objets constants. La liste d'initialisation est aussi utilisée pour appeler le constructeur d'une classe parente en cas d'héritage.
 
 On va utiliser cette technique pour définir le constructeur de la classe Point:
 
@@ -418,7 +418,7 @@ Le constructeur de copie est appelé dans :
 - le passage en paramètre d’un objet par valeur à une fonction ou une méthode
 - le retour d’une fonction ou une méthode renvoyant un objet
 
-Toute autre duplication au cours de la vie d'un objet sera faite par l'opérateur d'affectation(=).
+Toute autre duplication au cours de la vie d'un objet sera faite par l'opérateur d'affectation (=).
 
 La forme habituelle d’un constructeur de copie est la suivante :
 
@@ -519,8 +519,8 @@ void Point::affiche()
     cout << '(' << x << ',' << y << ')' << endl;
 }
 
-Point p1; // instance de la classe Point
-Point p2;
+Point p1(1, 2); // instance de la classe Point
+Point p2(4, 0.);
 
 cout << "P1 = ";
 p1.affiche();
@@ -539,13 +539,13 @@ P2 = (4,0)
 
 Tous les attributs de la classe Point étant privés par respect du principe d’encapsulation, on veut néanmoins pouvoir connaître son abscisse (x) et pouvoir modifier cette dernière.
 
-On doit donc permettre un accès extérieur en lecture et/ou écriture via des méthodes appelées **accesseurs et mutateurs**. L’objet est ainsi vu de l’extérieur comme une «boîte noire» possédant certaines propriétés et ayant un comportement spécifié et sécurisé. C’est les méthodes publiques d’un objet qui modifieront son état (c’est-à-dire la valeur de ses attributs privés).
+On doit donc permettre un accès extérieur en lecture et/ou écriture via des méthodes appelées **accesseurs et mutateurs**. L’objet est ainsi vu de l’extérieur comme une «boîte noire» possédant certaines propriétés et ayant un comportement spécifié et sécurisé. Ce sont les méthodes publiques d’un objet qui modifieront son état (c’est-à-dire la valeur de ses attributs privés).
 L’utilisateur de cet objet ne pourra pas lire ou modifier directement une propriété sans passer par un accesseur ou un manipulateur.
 
 - get() ( _getter_ ou **accesseur** ): permet l’accès en lecture
 - set() ( _setter_ ou **mutateur** ou manipulateur ): permet l’accès en écriture
 
-La méthode getX() est déclarée constante(const). Une méthode constante est tout simplement une méthode qui ne modife aucun des attributs de l'objet. Il est conseillé de qualifier const toute fonction qui peut l'être car cela garantit qu'on ne pourra appliquer des méthodes constantes que sur un objet constant.
+La méthode getX() est déclarée constante (const). Une méthode constante est tout simplement une méthode qui ne modifie aucun des attributs de l'objet. Il est conseillé de qualifier const toute fonction qui peut l'être car seules les méthodes constantes peuvent être appliquées sur un objet constant. Le mutateur setX(), qui modifie l'attribut x, ne peut pas être const.
 
 
 ```mermaid
@@ -570,7 +570,7 @@ private:
 public:
     Point( double x=0., double y=0.);
     void affiche(); // méthode publique de la classe Point
-    double getX();
+    double getX() const;
     void setX(double x);
 };
 
@@ -587,7 +587,7 @@ double Point::getX() const
     return this->x;
 }
 
-void Point::setX(double x) const
+void Point::setX(double x)
 {
     this->x = x;
 }
@@ -598,8 +598,8 @@ void Point::affiche()
     cout << '(' << x << ',' << y << ')' << endl;
 }
 
-Point p1; // instance de la classe Point
-Point p2;
+Point p1(1, 2); // instance de la classe Point
+Point p2(4, 0.);
 
 p1.setX(5);     // on peut modifier le membre x de P
 
@@ -730,7 +730,7 @@ Date& Date::operator = ( const Date &d)
 
 Par contre, il faut faire très attention avec les classes qui manipulent de la mémoire dynamique et des pointeurs :
 
-Pour la classePileChar, la définition de l’opérateur= est la suivante :
+Pour la classe PileChar, la définition de l’opérateur = est la suivante :
 
 ```C
 PileChar& PileChar::operator = ( const PileChar &p)
@@ -779,7 +779,7 @@ Les opérateurs C++ que l’on surcharge habituellement:
 - Opérateurs de lecture et écriture sur flux << et >>: **Fonction**
 - Opérateurs dyadiques genre «arithmétique» (+, -, / etc) : **Fonction**
 
-Les autres opérateurs ne peuvent pas soit être surchargés soit il est déconseillé de le faire.
+Les autres opérateurs soit ne peuvent pas être surchargés, soit il est déconseillé de le faire.
 
 ### E3 - Surcharge d’opérateurs, technique 1, méthode de classe:
 
@@ -851,7 +851,7 @@ PileChar& PileChar::operator+=( const PileChar &p)
 
 La deuxième technique utilise la surcharge d’opérateurs externes sous forme de fonctions. La définition de l’opérateur ne se fait plus dans la classe qui l’utilise, mais en dehors de celle-ci. Dans ce cas, tous les opérandes de l’opérateur devront être passés en paramètres.
 
-L'avantage de cette syntaxe est que l'opérateur est réellement symétrique,contrairement à ce qui se passe pour les opérateurs définis à l'intérieur de la classe.
+L'avantage de cette syntaxe est que l'opérateur est réellement symétrique, contrairement à ce qui se passe pour les opérateurs définis à l'intérieur de la classe.
 
 Le principe est le suivant :
 ```
@@ -860,7 +860,7 @@ A Op B se traduit par operatorOp(A, B)
 t1 + t2; // équivalent à : operator+(t1, t2)
 ```
 
-Les opérateurs externes doivent être déclarés comme étant des fonctions amies(friend) de la classe sur laquelle ils travaillent, faute de quoi ils ne pourraient pas manipuler les données membres de leurs opérandes.
+Les opérateurs externes doivent être déclarés comme étant des fonctions amies (friend) de la classe sur laquelle ils travaillent, faute de quoi ils ne pourraient pas manipuler les données membres de leurs opérandes.
 
 Exemple pour une classe T:
 ```C
@@ -880,9 +880,10 @@ T operator+( const T &a, const T &b)
     result.x += b.x;
     return result;
 
-    // solution n°2 : si l’opérateur += a été surchargé
+    /* solution n°2 : si l’opérateur += a été surchargé
     T result = a;
     return result += b;
+    */
 }
 
 T t1, t2, t3; // Des objets de type T
@@ -943,7 +944,7 @@ Rappels: Un flux est un canal recevant (flux d’«entrée») ou fournissant (fl
 On surchargera les opérateurs de flux << et >> pour une classe quelconque, sous forme de fonctions amies, en utilisant ces «canevas»:
 
 ```C
-ostream & operator<<(ostream & sortie, const type_classe & objet1)
+ostream & operator<<(ostream & sortie, const type_classe & objet)
 {
     // Envoi sur le flux sortie des membres de objet en utilisant
     // les possibilités classiques de << pour les types de base
@@ -951,7 +952,7 @@ ostream & operator<<(ostream & sortie, const type_classe & objet1)
     return sortie ;
 }
 
-istream & operator>>(istream & entree, type_de_base & objet)
+istream & operator>>(istream & entree, type_classe & objet)
 {
     // Lecture des informations correspondant aux différents membres de objet
     // en utilisant les possibilités classiques de >> pour les types de base
@@ -961,7 +962,7 @@ istream & operator>>(istream & entree, type_de_base & objet)
 ```
 
 
-Si on implémente la surcharge de l’opérateurs de flux de sortie << pour qu’il affiche un objet Point de la manière suivante: (x,y), on pourra alors écrire:
+Si on implémente la surcharge de l’opérateur de flux de sortie << pour qu’il affiche un objet Point de la manière suivante: (x,y), on pourra alors écrire:
 
 ```C
 Point p0, p1(4, 0.0), p2(2.5, 2.5);
@@ -988,7 +989,7 @@ ostream & operator<<(ostream & os, const Point & p)
 }
 ```
 
-Idem pour la surcharge de l’opérateurs de flux d’entrée >> pour qu’il réalise la saisie d’un objet Point de la manière suivante :(x,y).
+Idem pour la surcharge de l’opérateur de flux d’entrée >> pour qu’il réalise la saisie d’un objet Point de la manière suivante : (x,y).
 
 ```C
 cout << "Entrez un point : ";
@@ -1008,7 +1009,7 @@ Entrez un point : (2,6)
 P0 = (2,6)
 
 Entrez un point : (s,k)
-ERREUR de lecture!
+ERREUR de lecture !
 ```
 
 Pour obtenir cela, on écrira :
@@ -1017,17 +1018,17 @@ istream & operator>>(istream & is, Point & p)
 {
     char c;
 
-    if ((c = is.get()) == ’(’)
+    if ((c = is.get()) == '(')
         is >> p.x;
     else
         is.clear(ios::failbit);
 
-    if ((c = is.get()) == ’,’)
+    if ((c = is.get()) == ',')
         is >> p.y;
     else
         is.clear(ios::failbit);
 
-    if (is.eof() || ((c = is.get()) != ’)’)) 
+    if (is.eof() || ((c = is.get()) != ')')) 
         is.clear(ios::failbit);
 
     if (is.eof()) 
@@ -1086,7 +1087,7 @@ Lorsqu’une fonction membre a une action indépendante d’un quelconque objet 
 
 Dans ce cas, une telle fonction peut être appelée, sans mentionner d’objet particulier, en préfixant simplement son nom du nom de la classe concernée, suivi de l’opérateur de résolution de portée (::).
 
-Les fonctions membre statiques :
+Les fonctions membres statiques :
 - ne peuvent pas accéder aux attributs de la classe car il est possible qu’aucun objet de cette classe n’ait été créé.
 - peuvent accéder aux membres données statiques car ceux-ci existent même lorsque aucun objet de cette classe n’a été créé.
 
@@ -1118,11 +1119,11 @@ int Point::compte()
 
 ## G - L’amitié
 
-Rappel :l’unité de protection en C++ est la classe. Ceci implique :
+Rappel : l’unité de protection en C++ est la classe. Ceci implique :
 - Une fonction membre peut accéder à tous les membres de n’importe quel objet de sa classe ;
 - Par contre, le principe d’encapsulation interdit à une fonction membre d’une classe d’accéder à des données privées d’une autre classe.
 
-L’amitié en C++ permet à des fonctions (ou des méthodes) d’accéder à des membres privées d’une autre classe. Les fonctions amies se déclarent en faisant précéder la déclaration classique de la fonction du mot-clé friend à l’intérieur de la déclaration de la classe cible.
+L’amitié en C++ permet à des fonctions (ou des méthodes) d’accéder à des membres privés d’une autre classe. Les fonctions amies se déclarent en faisant précéder la déclaration classique de la fonction du mot-clé friend à l’intérieur de la déclaration de la classe cible.
 
 Il est possible de déclarer amie une méthode d'une autre classe, en précisant son nom complet à l'aide de l'opérateur de résolution de portée.
 
@@ -1194,7 +1195,7 @@ C++ présente une amélioration des macros du langage C avec les fonctions inlin
 
 Il existe deux techniques pour implémenter une fonction inline:
 
-Il est habituellement impératif que la définition de la fonction (la partie entre{ ... }) soit placée dans un fichier d'en-tête(extension.h).Si on la met dans un fichier d'implémentation .cpp dans le cas d'une compilation séparée, on aura "une erreur externe"(fonction non définie) au moment de l'édition de liens.
+Il est habituellement impératif que la définition de la fonction (la partie entre { ... }) soit placée dans un fichier d'en-tête (extension .h). Si on la met dans un fichier d'implémentation .cpp dans le cas d'une compilation séparée, on aura "une erreur externe" (fonction non définie) au moment de l'édition de liens.
 
 De manière générale, les fonctions inline (ou les macros) ont les caractéristiques suivantes :
 - Avantage : plus rapide qu’une fonction (sauf si la taille du programme devient trop importante) ;
@@ -1295,20 +1296,22 @@ E "1" <--> "1" F : association
 ```
 
 ```C
+class F; // déclaration anticipée : F est une classe
+
 class E
 {
 private:
     F* monF;    
-}
+};
 
 class F
 {
 private:
     E* monE;
-}
+};
 ```
 
-L’ association se «code» généralement par un pointeur. On peut remarquer que l'association se «code» de la même manière qu'une agrégation.
+L’association se «code» généralement par un pointeur. On peut remarquer que l'association se «code» de la même manière qu'une agrégation.
 
 Ce diagramme de classe ci-dessous illustre une relation d’association 1 vers plusieurs (*) entre :
 - Client (une personne qui passe une commande) 
@@ -1327,7 +1330,7 @@ class Commande{
 Client "1" --> "*" Commande : association
 ```
 
-On utilisera des accesseurs get et set pour mettre en oeuvre la relation. Ici,il sera aussi nécessaire d'utiliser un conteneur côté Client pour gérer plusieurs (*) objets Commande.
+On utilisera des accesseurs get et set pour mettre en oeuvre la relation. Ici, il sera aussi nécessaire d'utiliser un conteneur côté Client pour gérer plusieurs (*) objets Commande.
 
 
 ```C
@@ -1354,13 +1357,13 @@ A "1" o--> "1" B : Agrégation
 ```
 
 ```C
+class B {};
+
 class A
 {
 private:
     B* monB;
-}
-
-class B {}
+};
 
 ```
 
@@ -1481,13 +1484,13 @@ C "1" *--> "1" D : Composition
 ```
 
 ```C
+class D {};
+
 class C
 {
 private:
     D monD;
-}
-
-class C {}
+};
 ```
 
 La relation de composition peut aussi s'implémenter par pointeur. Dans ce cas, la classe composite a la charge d'allouer et libérer le composant.
@@ -1520,9 +1523,9 @@ class Ligne{
 Commande "1" *--> "1..*" Ligne : Composition
 ```
 
-La relation de composition correspond bien à notre besoin car, quand on devra supprimer une commande, on supprimera chaque ligne de celle-ci. D'autre part, une ligne d'une commande ne peut-être partagée avec une autre commande: elle lui est propre.
+La relation de composition correspond bien à notre besoin car, quand on devra supprimer une commande, on supprimera chaque ligne de celle-ci. D'autre part, une ligne d'une commande ne peut être partagée avec une autre commande: elle lui est propre.
 
-Dans notre cas, une commande peut contenir une (1) ou plusieurs (*) lignes. Pour pouvoir conserver plusieurs lignes (c’est-à-dire plusieurs objets Ligne), on va utiliser un conteneur de type vector(indiqué dans le diagramme UML ci-dessus par un stéréotype). On aurait pu aussi choisir un conteneur de type 
+Dans notre cas, une commande peut contenir une (1) ou plusieurs (*) lignes. Pour pouvoir conserver plusieurs lignes (c’est-à-dire plusieurs objets Ligne), on va utiliser un conteneur de type vector (indiqué dans le diagramme UML ci-dessus par un stéréotype). On aurait pu aussi choisir un conteneur de type 
 list ou map.
 
 On n’apporte aucune modification à la classe Ligne existante. On va donc maintenant déclarer (partiellement) la classe Commande:
@@ -1572,10 +1575,12 @@ Ligne Commande::getLigne( int numero) const
     return lignes[numero]; // la vérification de numero serait nécessaire!
 }
 
-void Commande::addLigne(Article *article, long quantite)
+void Commande::addLigne(Article *article, int quantite)
 {
     // Crée une nouvelle ligne de commande :
-    Ligne une_ligne(article, quantite);
+    Ligne une_ligne;
+    une_ligne.setArticle(article);
+    une_ligne.setQuantite(quantite);
     lignes.push_back(une_ligne);
 }
 ```
@@ -1593,14 +1598,14 @@ c.addLigne(&gratuit, 1);
 
 ### I5 - La relation d’héritage
 
-L’ héritage est un concept fondamental de la programmation orientée objet. Elle se nomme ainsi car le principe est en quelque sorte le même que celui d’un arbre généalogique. Ce principe est fondé sur des classes «filles» qui héritent des caractéristiques des classses «mères».
+L’héritage est un concept fondamental de la programmation orientée objet. Il se nomme ainsi car le principe est en quelque sorte le même que celui d’un arbre généalogique. Ce principe est fondé sur des classes «filles» qui héritent des caractéristiques des classes «mères».
 
 L’héritage permet d’ajouter des propriétés à une classe existante pour en obtenir une nouvelle plus précise. Il permet donc la spécialisation ou la dérivation de types.
 
 ```mermaid
 classDiagram
   direction LR
-A --|> B : Héritage
+B --|> A : Héritage
 ```
 
 ```C
@@ -1641,16 +1646,16 @@ Mode de dérivation | Statut classe de base | Statut classe dérivée
 ---------|----------|---------
  public | public | public
  public | protected | protected
- public | private | innacessible
+ public | private | inaccessible
  protected | public | protected
  protected | protected | protected
- protected | private | innacessible
+ protected | private | inaccessible
  private | public | private
  private | protected | private
- private | private | innacessible
+ private | private | inaccessible
 
 Le constructeur de la classe dérivée doit intégralement prendre en charge la construction de l’objet :
-- Il peut s’appuyer sur le constructeur de la classe de base , en y faisant appel.
+- Il peut s’appuyer sur le constructeur de la classe de base, en y faisant appel.
 - L’appel au constructeur de la classe mère doit être le premier dans la liste d’initialisation :
     - B::B() : A() pour l’appel au constructeur de la classe mère A sans paramètre.
     - B::B(int a, int b, int c) : A(a,b) pour l’appel au constructeur de la classe mère A avec 2 paramètres.
@@ -1689,7 +1694,7 @@ public:
 #endif
 ```
 
-On va maintenant définir sous forme de classe les deux figures géométriques suivantes : le Triangle et le Carre. Évidemment, le triangle est une figure et le carré est une figure. On va donc mettre en oeuvre une relation d’ héritage entre les classes Triangle, Carre et Figure:
+On va maintenant définir sous forme de classe les deux figures géométriques suivantes : le Triangle et le Carre. Évidemment, le triangle est une figure et le carré est une figure. On va donc mettre en oeuvre une relation d’héritage entre les classes Triangle, Carre et Figure:
 
 Maintenant, il nous reste qu’à utiliser la redéfinition des méthodes description() et toString() de la classe mère Figure.
 
@@ -1754,7 +1759,7 @@ Mes attributs sont : 0 0 0 5 8
 Conclusion, en utilisant l’héritage, il est possible:
 - d’ajouter des caractéristiques (ici une base et une hauteur pour un triangle)
 - d’utiliser les caractéristiques héritées (x, y et z) 
-- de redéfinir les méthodes héritées (ici description() et to String()).
+- de redéfinir les méthodes héritées (ici description() et toString()).
 
 Le transtypage (cast ou conversion de type) en C++ permet la conversion d’un type vers un autre.
 Avec l’héritage, on distinguera :
@@ -1766,7 +1771,7 @@ Traiter un type dérivé comme s’il était son type de base est appelé transt
 
 Transtypage «ascendant»
 ```C
-class Forme {};
+class Forme { public: void dessiner() {} };
 class Cercle : public Forme {};
 class Triangle : public Forme {};
 
@@ -1816,21 +1821,22 @@ H ..> I : Dépendance
 ```
 
 ```C
+class I {};
+
 class H
 {
-    une_methode()
+public:
+    void une_methode()
     {
-        I un_i;
+        I un_i; // objet local à la méthode
         // ...
     }
 
-    autre_methode( I un_i)
+    void autre_methode( I un_i) // objet passé en paramètre
     {
         // ...
     }    
-}
-
-class I {}
+};
 ```
 
 ## J - Le polymorphisme
@@ -1865,7 +1871,7 @@ Par exemple, dans le diagramme ci-dessus, l’objet Contrôleur d’oiseaux trav
 
 Comment se fait-il donc que, lorsque faire_bouger() est appelé tout en ignorant le type spécifique de l’Oiseau, on obtienne le bon comportement (une Oie court, vole ou nage, et un Pingouin court ou nage)? La réponse constitue l’astuce fondamentale de la programmation orientée objet: le compilateur ne peut faire un appel de fonction au sens traditionnel du terme. Un appel de fonction généré par un compilateur non orienté objet crée ce qu’on appelle une association prédéfinie : le compilateur génère un appel à un nom de fonction spécifique, et l’éditeur de liens résout cet appel à l’adresse absolue du code à exécuter. En POO, le programme ne peut déterminer l’adresse du code avant la phase d’exécution, un autre mécanisme est donc nécessaire quand un message est envoyé à un objet générique.
 
-Pour résoudre ce problème, les langages orientés objet utilisent le concept d’ association tardive.
+Pour résoudre ce problème, les langages orientés objet utilisent le concept d’association tardive.
 Quand un objet reçoit un message, le code appelé n’est pas déterminé avant l’exécution. Le compilateur s’assure que la fonction existe et vérifie le type des arguments et de la valeur de retour, mais il ne sait pas exactement quel est le code à exécuter.
 
 Pour créer une association tardive, le compilateur C++ insère une portion spéciale de code en lieu et place de l’appel absolu. Ce code calcule l’adresse du corps de la fonction, en utilisant des informations
@@ -1924,8 +1930,8 @@ int main()
 L’exécution du programme d’essai nous montre que nous n’obtenons pas un comportement polymorphe puisque c’est la méthode dessiner() de la classe Forme qui est appelée :
 
 ```
-constructeur Forme <|- Cercle
-constructeur Forme <|- Triangle
+constructeur Forme <|- constructeur Cercle
+constructeur Forme <|- constructeur Triangle
 je dessine une forme
 je dessine une forme
 ```
@@ -1978,15 +1984,15 @@ int main()
 L’exécution du programme d’essai nous montre maintenant que nous obtenons un comportement polymorphe puisque c’est la “bonne“ méthode dessiner() qui est appelée.
 
 ```
-constructeur Forme <|- Cercle
-constructeur Forme <|- Triangle
-je dessine un Cercle!
-je dessine un Triangle!
+constructeur Forme <- Cercle
+constructeur Forme <- Triangle
+je dessine un Cercle !
+je dessine un Triangle !
 ```
 
 Conclusion : Le C++ permet, par le polymorphisme, que des objets de types différents (Cercle, Triangle, ...) répondent différemment à un même appel de fonction (dessiner()).
 
-On a vu que le constructeur de la classe dérivée prenait intégralement en charge la construction de l’objet en appelant le constructeur de la classe de base. L’ appel des destructeurs peut poser quelques problèmes :
+On a vu que le constructeur de la classe dérivée prenait intégralement en charge la construction de l’objet en appelant le constructeur de la classe de base. L’appel des destructeurs peut poser quelques problèmes :
 
 ```C
 class A
@@ -2076,7 +2082,7 @@ En UML:
 - une classe abstraite est en italique
 - une méthode abstraite (virtuelle pure en C++) est en italique
 
-Par exemple, on ne sait pas programmer ce que doit faire la fonction dessiner()dans le contexte de Forme. On veut juste s’assurer de sa présence dans toutes les classes filles, sans devoir la définir dans la classe parente.
+Par exemple, on ne sait pas programmer ce que doit faire la fonction dessiner() dans le contexte de Forme. On veut juste s’assurer de sa présence dans toutes les classes filles, sans devoir la définir dans la classe parente.
 
 En C++, une classe est dite abstraite si elle contient au moins une fonction virtuelle pure.
 Une fonction membre est dite virtuelle pure lorsqu’elle est déclarée de la façon suivante :
@@ -2085,7 +2091,7 @@ Une fonction membre est dite virtuelle pure lorsqu’elle est déclarée de la f
 virtual type nomMethode(paramètres) = 0;
 ```
 
-On ne peut pas instancier d’objet à partir d’une classe abstraite. Mais on le peut à partir d’une classe dérivée à condition qu’elle définisse complètement la méthode vituelle pure.
+On ne peut pas instancier d’objet à partir d’une classe abstraite. Mais on le peut à partir d’une classe dérivée à condition qu’elle définisse complètement la méthode virtuelle pure.
 
 ```C
 // La classe Forme ne peut pas être instanciée : elle est dite abstraite
@@ -2121,7 +2127,7 @@ En C++, il y a une autre technique qui permet d'obtenir une classe abstraite: en
 ## L - Les exceptions
 
 Les exceptions ont été ajoutées à la norme du C++ afin de faciliter la mise en œuvre de code robuste.
-Une exception est l’ interruption de l’exécution du programme à la suite d’un événement particulier (= exceptionnel !) et le transfert du contrôle à des fonctions spéciales appelées gestionnaires.
+Une exception est l’interruption de l’exécution du programme à la suite d’un événement particulier (= exceptionnel !) et le transfert du contrôle à des fonctions spéciales appelées gestionnaires.
 
 Le but des exceptions est de réaliser des traitements spécifiques aux événements qui en sont la cause.
 Ces traitements peuvent :
@@ -2156,11 +2162,11 @@ catch (...) {
 }
 ```
 
-Lorsque une instruction provoque une exception (incluse dans un bloc try), le programme saute directement vers les gestionnaires d’exception (blocs catch) qu’il examine séquentiellement dans l’ordre du code source.
+Lorsqu’une instruction provoque une exception (incluse dans un bloc try), le programme saute directement vers les gestionnaires d’exception (blocs catch) qu’il examine séquentiellement dans l’ordre du code source.
 
 En aucun cas il n'est possible de poursuivre l'exécution à la suite de la ligne de code fautive. L'exécution normale reprend après le bloc try ... catch ...et non après le throw.
 
-Les exceptions doivent être de préférence déclenchées par valeur, et attrapée par référence.
+Les exceptions doivent être de préférence déclenchées par valeur, et attrapées par référence.
 
 Exemple : lancer et attraper une exception
 ```C
@@ -2199,14 +2205,16 @@ int main()
 On obtient :
 ```
 1/2 = 0.5
-Exception : Division par zero!
+1/0 = Exception : Division par zero !
 Fin du programme
 ```
+
+Le texte "1/0 = " est déjà envoyé sur cout quand inverse(0) lance l'exception : il reste donc affiché, suivi du message du bloc catch. La ligne "1/3 = " n'est jamais exécutée.
 
 C++ comprend un ensemble de classes d’exception pour gérer automatiquement les erreurs de division par zéro, les erreurs d’E/S, les transtypages incorrects et de nombreuses autres conditions d’exception. Toutes les classes d’exception dérivent d’une classe mère appelée exception. 
 La classe exception encapsule les propriétés et les méthodes fondamentales de toutes les exceptions et fournit une interface pour les applications gérant leurs exceptions.
 
-Il est donc souvent préférable de créer son type d’exception qui hérite de la classe de base exception, déclarée dans l’entête <exception>. Cette classe possède une fonction membre virtuelle what()qu’il convient de redéfinir.
+Il est donc souvent préférable de créer son type d’exception qui hérite de la classe de base exception, déclarée dans l’entête <exception>. Cette classe possède une fonction membre virtuelle what() qu’il convient de redéfinir.
 
 ```C
 class MonException : public exception
@@ -2256,7 +2264,7 @@ template <class T> class Array { T a ; };
 Le template de fonction est généralement appelé algorithme (comme la plupart des templates de fonctions dans la bibliothèque standard stl du C++). Il dit juste comment faire quelque chose.
 
 Exemple : fonction template
-On désire écrire une fonction mini()qui reçoit deux arguments et qui retourne le plus petit des deux. Pour éviter d’écrire autant de fonctions mini que de types à gérer, on va utiliser un template de fonction. Ce sera le compilateur qui «générera le code pour chaque type utilisé» (ici int et float):
+On désire écrire une fonction mini() qui reçoit deux arguments et qui retourne le plus petit des deux. Pour éviter d’écrire autant de fonctions mini que de types à gérer, on va utiliser un template de fonction. Ce sera le compilateur qui «générera le code pour chaque type utilisé» (ici int et float):
 
 ```C
 #include <iostream>
@@ -2284,7 +2292,7 @@ int main()
     cout << "mini(n, p, q) -> " << mini(n, p, q) << endl;
     cout << "mini(x, y) -> " << mini(x, y) << endl;
     cout << "mini(x, y, z) -> " << mini(x, y, z) << endl;
-    cout << "mini(n, p) -> " << mini<float>(n, q) << endl; // explicite
+    cout << "mini<float>(n, q) -> " << mini<float>(n, q) << endl; // explicite
 }
 ```
 
@@ -2293,7 +2301,7 @@ on parle de spécialisation partielle.
 
 Exemple : spécialisation
 Par exemple dans l’exemple précédent, on ne peut pas utiliser la fonction template mini() avec le type char* (les chaînes de caractères en C n’admettent pas l’opérateur 
-inférieur<). Dans ce cas là, on fera alors une spécialisation totale pour ce type :
+inférieur <). Dans ce cas-là, on fera alors une spécialisation totale pour ce type :
 
 ```C
 template <> const char *mini( const char *a, const char *b)
@@ -2304,7 +2312,7 @@ template <> const char *mini( const char *a, const char *b)
 
 ```C
 // Exemple :
-cout << mini("hello", "word") << endl;
+cout << mini("hello", "world") << endl;
 ```
 
 Exemple : une classe template
@@ -2325,8 +2333,11 @@ public:
     // ...
     T& operator[]( int index)
     {
-        if (index >= 0 && index < size) return A[index];
-        else cerr << "Index out of range" << endl;
+        if (index < 0 || index >= size) {
+            cerr << "Index out of range" << endl;
+            index = 0; // il faut toujours renvoyer une référence valide
+        }
+        return A[index];
     }
 };
 
