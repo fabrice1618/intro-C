@@ -116,11 +116,11 @@ L’encapsulation est l’idée de protéger les propriétés d'un objet et de n
 
 **Les propriétés seront donc privées**
 
-L’objet est vu de l’extérieur comme une “boîte noire“ possédant certaines propriétés et ayant un comportement spécifié. C’est le comportement d’un objet qui modifiera son état.
+L’objet est vu de l’extérieur comme une “boîte noire” possédant certaines propriétés et ayant un comportement spécifié. C’est le comportement d’un objet qui modifiera son état.
 
 ### A5 - Notion de messages
 
-Un objet est une structure de données encapsulées qui répond à un ensemble de messages. Cette structure de données (ses attributs) définit son état, tandis que l’ensemble des messages (ses méthodes) décrit son comportement.
+Un objet est une structure de données encapsulée qui répond à un ensemble de messages. Cette structure de données (ses attributs) définit son état, tandis que l’ensemble des messages (ses méthodes) décrit son comportement.
 
 L’ensemble des messages forme ce que l’on appelle l’interface de l’objet. Les objets interagissent entre eux en s’échangeant des messages.
 
@@ -166,7 +166,7 @@ int main ( int argc, char** argv)
     float x = 2.5;
 
     print(n); // produit -> je suis print et j’affiche un int : 2
-    print(x); // produit -> je suis print et j’affiche un float : 2.
+    print(x); // produit -> je suis print et j’affiche un float : 2.5
 
     return 0;
 }
@@ -267,7 +267,7 @@ Entier e3 = '1';
 e3.affiche(); // affiche 49 (le code ascii de '1')
 ```
 
-L’instanciation de l’objet e2 est réalisée à partir d’une conversion implicite car i est du même type que le paramètre e du constructeur. Il faut retenir qu’il peut donc y avoir un transtypage implicite au moment de la création d’objets. 
+L’instanciation de l’objet e2 est réalisée à l’aide du constructeur Entier(int), utilisé ici comme une conversion implicite de int vers Entier. Il faut retenir qu’il peut donc y avoir un transtypage implicite au moment de la création d’objets. 
 
 Ici, nous avons une conversion implicite d’un char en int ce qui permet d’instancier l’objet e3. Ce n’est probablement pas ce que vous vouliez faire! Il est possible d’interdire (et donc se protéger contre) ces transtypages implicites en indiquant le mot-clé **explicit** dans la déclaration du constructeur :
 
@@ -295,7 +295,7 @@ void afficher(Entier entier)
 }
 ```
 
-Essayons maintenant d’instancier ces objets. Et donc, nous obtenons des erreurs suivantes à la compilation
+Essayons maintenant d’instancier ces objets. Et donc, nous obtenons les erreurs suivantes à la compilation :
 
 ```C
 int i = 1;
@@ -317,7 +317,7 @@ Si vous essayez de créer un objet sans lui fournir une abscisse x et une ordonn
 
 erreur: no matching function for call to Point::Point()
 
-Ce type de constructeur se nomme un **constructeur par défaut**. Son rôle est de créer une instance non initialisée quand aucun autre constructeur fourni n’est applicable.
+Ce type de constructeur se nomme un **constructeur par défaut**. Son rôle est de créer une instance (initialisée avec des valeurs par défaut) quand aucun argument n’est fourni.
 
 Le constructeur par défaut de la classe Point sera :
 
@@ -447,7 +447,7 @@ Par contre, il faut faire très attention avec les classes qui manipulent de la 
 On dispose d’une classe PileChar dont le but est de réaliser une structure de pile pouvant traiter des caractères (type char).
 
 La classe PileChar contient trois données membres privées :
-- deux entiers strictement positifs, nommés max et sommet
+- deux entiers non signés, nommés max et sommet
 - un pointeur sur un caractère, nommé pile.
 
 Deux situations où le constructeur de copie est nécessaire :
@@ -455,6 +455,7 @@ Deux situations où le constructeur de copie est nécessaire :
 ```C
 PileChar p2(p1); // Appel du constructeur de copie pour instancier p2
 
+// ou, de façon équivalente :
 PileChar p2 = p1; // Appel du constructeur de copie pour instancier p2
 ```
 
@@ -556,6 +557,7 @@ class Point{
     +Point(x: double, y: double)
     +affiche() void
     +getX() double
+    +getY() double
     +setX(x: double) void
 }
 ```
@@ -571,6 +573,7 @@ public:
     Point( double x=0., double y=0.);
     void affiche(); // méthode publique de la classe Point
     double getX() const;
+    double getY() const;
     void setX(double x);
 };
 
@@ -585,6 +588,11 @@ Point::Point( double x, double y )
 double Point::getX() const
 {
     return this->x;
+}
+
+double Point::getY() const
+{
+    return this->y;
 }
 
 void Point::setX(double x)
@@ -1021,18 +1029,18 @@ istream & operator>>(istream & is, Point & p)
     if ((c = is.get()) == '(')
         is >> p.x;
     else
-        is.clear(ios::failbit);
+        is.setstate(ios::failbit);
 
     if ((c = is.get()) == ',')
         is >> p.y;
     else
-        is.clear(ios::failbit);
+        is.setstate(ios::failbit);
 
     if (is.eof() || ((c = is.get()) != ')')) 
-        is.clear(ios::failbit);
+        is.setstate(ios::failbit);
 
     if (is.eof()) 
-        is.clear(ios::failbit);
+        is.setstate(ios::failbit);
 
     if (! is) {
         p.x = 0.;
@@ -1061,6 +1069,10 @@ class Point
 private:
     double x, y; // attributs de la classe Point
     static int nbPoints; // attribut statique
+
+public:
+    Point(); // constructeur
+    ~Point(); // destructeur
 };
 ```
 
@@ -1088,7 +1100,7 @@ Lorsqu’une fonction membre a une action indépendante d’un quelconque objet 
 Dans ce cas, une telle fonction peut être appelée, sans mentionner d’objet particulier, en préfixant simplement son nom du nom de la classe concernée, suivi de l’opérateur de résolution de portée (::).
 
 Les fonctions membres statiques :
-- ne peuvent pas accéder aux attributs de la classe car il est possible qu’aucun objet de cette classe n’ait été créé.
+- ne peuvent pas accéder aux attributs non statiques de la classe car il est possible qu’aucun objet de cette classe n’ait été créé.
 - peuvent accéder aux membres données statiques car ceux-ci existent même lorsque aucun objet de cette classe n’a été créé.
 
 On va utiliser une fonction membre statique compte() pour connaître le nombre d’objets Point existants à un instant donné.
@@ -1208,7 +1220,7 @@ private:
     int a;
 
 public:
-    /* technique 1: lorsque le corps de la méthode est définie directement dans la déclaration getEntier() est alors inline
+    /* technique 1: lorsque le corps de la méthode est défini directement dans la déclaration getEntier() est alors inline
     */
     int getEntier() const { return a; }
 
@@ -1235,8 +1247,8 @@ Relation | Type | Cardinalité | Représentation
  Association | Relation "avoir", durable | Cardinalité | trait plein avec ou sans flèche
  Composition | Relation "avoir", durable | Cardinalité | trait plein avec ou sans flèche et un losange plein
  Agrégation | Relation "avoir", durable | Cardinalité | trait plein avec ou sans flèche et un losange vide
- Héritage | Relation "être", durable | pas cardinalité | flèche fermée vide
- Dépendance | Relation "utilise", temporaire | pas cardinalité | flèche pointillée
+ Héritage | Relation "être", durable | pas de cardinalité | flèche fermée vide
+ Dépendance | Relation "utilise", temporaire | pas de cardinalité | flèche pointillée
 
 
 Représentation des relations en UML
@@ -1279,6 +1291,12 @@ Une cardinalité peut s'écrire:
 - n..m (de n à m)
 - n..* (n ou plus)
 - \* (plusieurs)
+
+```mermaid
+classDiagram
+  direction LR
+A "1" o--> "1" B : monB
+```
 
 À l’extrémité d’une association, agrégation ou composition, on donne un nom: c’est le rôle de la relation. Par extension, c’est la manière dont les instances d’une classe voient les instances d’une autre classe au travers de la relation. Ici l’agrégation est nommée monB qui se traduit par un attribut dans la classe A.
 
@@ -1504,7 +1522,7 @@ classDiagram
 
 class Commande{
     - date: Date
-    - lignes: vector<Ligne>
+    - lignes: vector~Ligne~
     + Commande()
     + addLigne(article: Article*, quantite: int)
     + getLigne(numero: int) Ligne
@@ -1661,7 +1679,7 @@ Le constructeur de la classe dérivée doit intégralement prendre en charge la 
     - B::B(int a, int b, int c) : A(a,b) pour l’appel au constructeur de la classe mère A avec 2 paramètres.
     - Si aucun appel n’est explicité, le compilateur ajoute un appel implicite au constructeur par défaut s’il existe.
 
-On va définir une classe de base pour représenter toutes des figures : la classe Figure.
+On va définir une classe de base pour représenter toutes les figures : la classe Figure.
 
 ```C
 #ifndef FIGURE_H
@@ -1696,7 +1714,14 @@ public:
 
 On va maintenant définir sous forme de classe les deux figures géométriques suivantes : le Triangle et le Carre. Évidemment, le triangle est une figure et le carré est une figure. On va donc mettre en oeuvre une relation d’héritage entre les classes Triangle, Carre et Figure:
 
-Maintenant, il nous reste qu’à utiliser la redéfinition des méthodes description() et toString() de la classe mère Figure.
+```mermaid
+classDiagram
+  direction LR
+Triangle --|> Figure : Héritage
+Carre --|> Figure : Héritage
+```
+
+Maintenant, il ne nous reste qu’à utiliser la redéfinition des méthodes description() et toString() de la classe mère Figure.
 
 Rappel: Une redéfinition (overriding) permet de fournir une nouvelle définition d’une méthode d’une classe ascendante pour la remplacer.
 
@@ -1744,7 +1769,7 @@ int main()
     Triangle triangle(5,8);
 
     cout << "Je suis un " << triangle.description() << endl;
-    cout << "Mes attributs sont : " << " " << triangle.toString() << endl;
+    cout << "Mes attributs sont : " << triangle.toString() << endl;
 
     return 0;
 }
@@ -1812,7 +1837,7 @@ Lorsqu’un objet “utilise” temporairement les services d’un autre objet, 
 
 La plupart du temps, les dépendances servent à montrer qu'une classe utilise une autre comme argument dans la signature d'une méthode. On parle aussi de lien temporaire car il ne dure que le temps de l'exécution de la méthode. Cela peut être aussi le cas d'un objet local à une méthode.
 
-Une dépendance s’illustre par une flèche en pointillée dans un diagramme de classes en UML. Généralement, les dépendances ne sont pas montrées dans un diagramme de classes car elles ne sont qu'une utilisation temporaire donc un détail de l'implémentation sauf si on souhaite les mettre en avant.
+Une dépendance s’illustre par une flèche en pointillés dans un diagramme de classes en UML. Généralement, les dépendances ne sont pas montrées dans un diagramme de classes car elles ne sont qu'une utilisation temporaire donc un détail de l'implémentation sauf si on souhaite les mettre en avant.
 
 ```mermaid
 classDiagram
@@ -1858,11 +1883,11 @@ class Oie{
 class Pingouin{
     +bouger()    
 }
-class ControlleurOiseau{
+class ControleurOiseau{
     +faire_bouger()    
 }
 
-ControlleurOiseau ..> Oiseau : Dépendance
+ControleurOiseau ..> Oiseau : Dépendance
 Oie --|> Oiseau : Héritage
 Pingouin --|> Oiseau : Héritage
 ```
@@ -2023,7 +2048,7 @@ int main()
 }
 ```
 
-L'affichage met en évidence un problème de "fuite" de mémoire. Le destructeur de B n'est jamais appelé!
+L'affichage met en évidence un problème de "fuite" de mémoire. Le destructeur de B n'est pas appelé (le comportement est en fait indéfini) !
 
 La solution : déclarer virtuel le destructeur de la classe de base. Avec la déclaration du destructeur de A en virtuel (virtual), le destructeur de B est correctement appelé.
 
@@ -2222,9 +2247,9 @@ class MonException : public exception
 private:
     string cause;
 public:
-    MonException(string c) throw() : cause(c) {}
-    ~MonException() throw() {}
-    const char* what() const throw() { return cause.c_str(); }
+    MonException(string c) : cause(c) {}
+    ~MonException() noexcept {}
+    const char* what() const noexcept override { return cause.c_str(); }
 };
 ```
 
