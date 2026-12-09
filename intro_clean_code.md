@@ -18,7 +18,7 @@ https://www.youtube.com/watch?v=7EmboKQH8lM&t=1s
 - Code quality / code review
 - Embedded software - Software runs everything
 - Programmers killing people
-- Society is dependant on software
+- Society is dependent on software
 - Programmers rule the world
 - Software regulations ?
 - Ethics of software
@@ -28,16 +28,16 @@ https://www.youtube.com/watch?v=7EmboKQH8lM&t=1s
 [ANSSI Développement sécurisé](https://www.ssi.gouv.fr/guide/regles-de-programmation-pour-le-developpement-securise-de-logiciels-en-langage-c/)
 
 
-## References books
+## Références
 
 [Bonnes pratiques ANSSI](https://www.ssi.gouv.fr/administration/bonnes-pratiques/)
 
 
 [ANSSI - sécurisation GNU/Linux](https://www.ssi.gouv.fr/administration/guide/recommandations-de-securite-relatives-a-un-systeme-gnulinux/)
 
-[ANSSI - sécurisation IOT](https://www.ssi.gouv.fr/administration/guide/recommandations-relatives-a-la-securite-des-systemes-dobjets-connectes/)
+[ANSSI - sécurisation IoT](https://www.ssi.gouv.fr/administration/guide/recommandations-relatives-a-la-securite-des-systemes-dobjets-connectes/)
 
-[ANSSI - Sécurisation client web](https://www.ssi.gouv.fr/administration/guide/recommandations-pour-la-securisation-des-sites-web/)
+[ANSSI - Sécurisation des sites web](https://www.ssi.gouv.fr/administration/guide/recommandations-pour-la-securisation-des-sites-web/)
 
 [ANSSI - OpenSSH](https://www.ssi.gouv.fr/administration/guide/recommandations-pour-un-usage-securise-dopenssh/)
 
