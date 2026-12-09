@@ -1,4 +1,4 @@
-# La liste chainée
+# La liste chaînée
 
 ## 1 - Introduction
 
@@ -21,10 +21,10 @@ flowchart LR
 
 ## 3 - Caractéristiques d’une liste simplement chaînée
 
-- Il est impossible d'accéder directement à l'élément i de la liste chainée. Il faut consulter les i-1 premiers éléments.
+- Il est impossible d'accéder directement à l'élément i de la liste chaînée. Il faut parcourir les i éléments qui le précèdent.
 - L’ajout ou le retrait d’un nœud dans la liste ne nécessite le déplacement d’aucune donnée en mémoire.
 - Les données n’ont pas besoin d’être (et ne sont probablement pas) contigües en mémoire.
-- la taille est inconnue au départ, la liste peut avoir autant d'éléments que la mémoire le permet. 
+- La taille est inconnue au départ, la liste peut avoir autant d'éléments que la mémoire le permet. 
 - Il est possible d'ajouter, de supprimer, d'intervertir des éléments d'une liste chaînée sans avoir à recréer la liste en entier, mais en manipulant simplement leurs pointeurs.
 - L'entête d'une liste chaînée est composé de deux parties :
     - le nombre d'éléments de la liste
@@ -43,16 +43,16 @@ Une liste chaînée devrait au minimum offrir les fonctionnalités suivantes :
 - Retrait (au début, à la fin et ailleurs)
 - Consultation de la longueur
 
-Les diapositives qui suivent illustrent le fonctionnement des différents services d’une liste simplement chaînée.
+Les schémas qui suivent illustrent le fonctionnement des différents services d’une liste simplement chaînée.
 
-Il existe plusieurs façon d’implanter une liste. Celle qui a été choisie pose que le premier nœud possède l’indice 0 et que le dernier nœud
+Il existe plusieurs façons d’implanter une liste. Celle qui a été choisie pose que le premier nœud possède l’indice 0 et que le dernier nœud
 possède l’indice _n - 1_ où _n_ est le nombre de
 nœuds de la liste.
 
 
-## 5 - Les services d'une liste chainée
+## 5 - Les services d'une liste chaînée
 
-### 5.1 -Création de la liste
+### 5.1 - Création de la liste
 
 Algorithme :
 
@@ -82,6 +82,7 @@ SI i ≥ 0 et i < nombre de nœuds de la liste ALORS
         Faire pointer le pointeur vers le prochain nœud.
         i = i - 1
     FIN TANT QUE
+    Le pointeur désigne alors le ième nœud.
 FINSI
 ```
 Schéma :
@@ -153,7 +154,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    Start[[count: 3]] --> 26
+    Start[[count: 4]] --> 26
     26 --> 34
     34 --> 12
     12 --> 57
@@ -167,7 +168,7 @@ Algorithme :
 ```
 SI i = 0 OU la liste est vide ALORS
     On ajoute au début de la liste
-SINON SI i < nombre de nœuds de la liste ALORS
+SINON SI i ≤ nombre de nœuds de la liste ALORS
     On tente de créer un nouveau nœud.
     SI la création fut un succès ALORS
         On positionne un pointeur sur le i-1ème nœud.
@@ -183,7 +184,7 @@ FINSI
 Schéma initial / final
 ```mermaid
 flowchart LR
-    Start[[count: 3]] --> 26
+    Start[[count: 4]] --> 26
     26 --> 34
     34 --> 12
     12 --> 57
@@ -192,7 +193,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    Start[[count: 3]] --> 26
+    Start[[count: 5]] --> 26
     26 --> 34
     34 --> 12
     12 --> 82
@@ -216,7 +217,7 @@ FINSI
 Schéma initial / final
 ```mermaid
 flowchart LR
-    Start[[count: 3]] --> 26
+    Start[[count: 5]] --> 26
     26 --> 34
     34 --> 12
     12 --> 82
@@ -225,7 +226,7 @@ flowchart LR
 ```
 ```mermaid
 flowchart LR
-    Start[[count: 3]] --> 34
+    Start[[count: 4]] --> 34
     34 --> 12
     12 --> 82
     82 --> 57
@@ -240,8 +241,8 @@ SI la liste n’est pas vide ALORS
     SI la liste ne contient qu’un seul élément ALORS
         Retirer au début de la liste.
     SINON
-        On fait pointer un pointeur sur l’élément à l’indice nombre de nœuds
-        On détruit le dernier nœud.
+        On fait pointer un pointeur sur l’avant-dernier nœud (indice nombre de nœuds - 2).
+        On détruit le dernier nœud (le nœud qui suit le pointeur).
         On fait pointer l’avant dernier vers NULL.
         On décrémente le nombre de nœuds.
     FINSI
@@ -251,7 +252,7 @@ FINSI
 Schéma initial / final
 ```mermaid
 flowchart LR
-    Start[[count: 3]] --> 34
+    Start[[count: 4]] --> 34
     34 --> 12
     12 --> 82
     82 --> 57
@@ -270,7 +271,7 @@ flowchart LR
 Algorithme :
 ```
 SI i ≥ 0 et i < nombre de nœuds de la liste ALORS
-    SI la liste ne contient qu’un seul élément ALORS
+    SI i = 0 ALORS
         Retirer au début de la liste.
     SINON
         On fait pointer un pointeur sur l’élément à l’indice i – 1.
@@ -292,7 +293,7 @@ flowchart LR
 ```
 ```mermaid
 flowchart LR
-    Start[[count: 3]] --> 34
+    Start[[count: 2]] --> 34
     34 --> 82
     82 --> End([NULL])
 ```
