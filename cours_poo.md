@@ -59,7 +59,7 @@ Une classe déclare des **propriétés** communes à un ensemble d’objets.
 Une classe représentera donc une catégorie d’objets.
 Elle apparaît comme un type ou un moule à partir duquel il sera possible de créer des objets.
 
-```C
+```cpp
 class Point
 {
     double x; // propriétés de la classe Point
@@ -76,7 +76,7 @@ Un objet est créé à partir d’un modèle appelé **classe**. Chaque objet cr
 
 Un objet possède une identité qui permet de distinguer un objet d’un autre objet (son nom, une adresse mémoire).
 
-```C
+```cpp
 Point point; // instance de la classe Point
 ```
 
@@ -89,7 +89,7 @@ Cette opération s’effectue au sein des classes de ces objets :
 - **private** : les membres privés d’une classe ne sont accessibles que par les objets de cette classe et non par ceux d’une autre classe.
 - **protected** : utilisé avec les relations d'héritage
 
-```C
+```cpp
 class Point
 {
 private:
@@ -133,7 +133,7 @@ sequenceDiagram
 ```
 La réponse à la réception d’un message par un objet est appelée une méthode. Une méthode est donc la mise en oeuvre du message: elle décrit la réponse qui doit être donnée au message.
 
-```C
+```cpp
 class Point
 {
 public:
@@ -155,7 +155,7 @@ Une surdéfinition (ou surcharge) permettra donc d’utiliser plusieurs méthode
 
 Ceci est possible uniquement en C++ (pas en C).
 
-```C
+```cpp
 // Un seul nom au lieu de print_int, print_float, ...
 void print( int );
 void print( float );
@@ -198,7 +198,7 @@ Pour créer des objets à partir d’une classe, il faut un constructeur.
 
 Le code C++ ci-dessous correspond à la déclaration de la classe Point. Il doit être écrit dans un fichier header Point.h
 
-```C
+```cpp
 // Point.h
 class Point
 {
@@ -219,7 +219,7 @@ On doit faire précéder chaque méthode de **Point::** pour préciser au compil
 Le mot clé "this" permet de désigner l'adresse de l'objet sur lequel la fonction membre a été appelée. On peut parler d'auto-pointeur car l'objet s'auto-désigne (sans connaître son propre nom). 
 
 
-```C
+```cpp
 // Point.cpp
 
 // constructeur de la classe Point
@@ -233,7 +233,7 @@ Point::Point( double x, double y)
 
 Supposons maintenant une classe Entier:
 
-```C
+```cpp
 class Entier
 {
 private:
@@ -255,7 +255,7 @@ public:
 
 Il est possible d’instancier des objets Entier de la manière suivante :
 
-```C
+```cpp
 Entier e1(0);
 e1.affiche(); // affiche 0
 
@@ -271,7 +271,7 @@ L’instanciation de l’objet e2 est réalisée à l’aide du constructeur Ent
 
 Ici, nous avons une conversion implicite d’un char en int ce qui permet d’instancier l’objet e3. Ce n’est probablement pas ce que vous vouliez faire! Il est possible d’interdire (et donc se protéger contre) ces transtypages implicites en indiquant le mot-clé **explicit** dans la déclaration du constructeur :
 
-```C
+```cpp
 class Entier
 {
 private:
@@ -297,7 +297,7 @@ void afficher(Entier entier)
 
 Essayons maintenant d’instancier ces objets. Et donc, nous obtenons les erreurs suivantes à la compilation :
 
-```C
+```cpp
 int i = 1;
 Entier e2 = i; // erreur i n’est pas un type Entier
 e2.affiche();
@@ -321,7 +321,7 @@ Ce type de constructeur se nomme un **constructeur par défaut**. Son rôle est 
 
 Le constructeur par défaut de la classe Point sera :
 
-```C
+```cpp
 Point::Point() // Sans aucun paramètre!
 {
     x = 0.;
@@ -335,7 +335,7 @@ Le langage C++ offre la possibilité d’avoir des valeurs par défaut pour les 
 
 Cette possibilité permet de n’écrire qu’un seul constructeur profitant du mécanisme de valeur par défaut :
 
-```C
+```cpp
 // Déclaration d’un constructeur (par défaut) de la classe Point
 Point( double x=0., double y=0.); // utilisation des paramètres par défaut
 
@@ -365,7 +365,7 @@ La liste d'initialisation permet d'utiliser le constructeur de chaque donnée me
 
 On va utiliser cette technique pour définir le constructeur de la classe Point:
 
-```C
+```cpp
 Point::Point( double x /*=0.*/ , double y /*=0.*/ ) : x(x), y(y)
 {
 }
@@ -377,7 +377,7 @@ Pour allouer dynamiquement un objet en C++, on utilisera l’opérateur new. Cel
 
 Pour libérer la mémoire allouée dynamiquement en C++, on utilisera l’opérateur delete.
 
-```C
+```cpp
 Point *p3; // pointeur (non initialisé) sur un objet de type Point
 
 p3 = new Point(2, 2); // alloue dynamiquement un objet de type Point
@@ -399,7 +399,7 @@ delete p3; // ne pas oublier de libérer la mémoire allouée pour cet objet
 
 Il est possible de conserver et de manipuler des objets Point dans un tableau.
 
-```C
+```cpp
 Point tableauDe10Points[10]; 
 /* le constructeur par défaut est appelé 10 fois (pour chaque objet Point du tableau)! */
 int i;
@@ -422,7 +422,7 @@ Toute autre duplication au cours de la vie d'un objet sera faite par l'opérateu
 
 La forme habituelle d’un constructeur de copie est la suivante :
 
-```C
+```cpp
 class T
 {
 public:
@@ -432,7 +432,7 @@ public:
 
 Donc pour une classe Date:
 
-```C
+```cpp
 Date::Date( const Date &d)
 {
     // On recopie les attributs un par un
@@ -452,7 +452,7 @@ La classe PileChar contient trois données membres privées :
 
 Deux situations où le constructeur de copie est nécessaire :
 
-```C
+```cpp
 PileChar p2(p1); // Appel du constructeur de copie pour instancier p2
 
 // ou, de façon équivalente :
@@ -461,7 +461,7 @@ PileChar p2 = p1; // Appel du constructeur de copie pour instancier p2
 
 Donc pour la classe PileChar, on écrira ce constructeur de copie:
 
-```C
+```cpp
 PileChar::PileChar( const PileChar &p) : max(p.max), sommet(p.sommet)
 {
     pile = new char[max]; // on alloue dynamiquement le tableau de caractère
@@ -496,7 +496,7 @@ class Point{
 }
 ```
 
-```C
+```cpp
 class Point
 {
 private:
@@ -562,7 +562,7 @@ class Point{
 }
 ```
 
-```C
+```cpp
 class Point
 {
 private:
@@ -636,7 +636,7 @@ Les règles suivantes s’appliquent aux objets constants :
 
 Un objet passé en paramètre sous forme de référence constante est considéré comme constant.
 
-```C
+```cpp
 const Point p5(7, 8);
 
 cout << "p5 = ";
@@ -667,7 +667,7 @@ Le destructeur est la méthode membre appelée automatiquement lorsqu’une inst
 
 La forme habituelle d’un destructeur est la suivante :
 
-```C
+```cpp
 class T {
 public:
     ~T(); // destructeur
@@ -676,7 +676,7 @@ public:
 
 Pour éviter les fuites de mémoire, le destructeur d’une classe PileChar doit libérer la mémoire allouée au tableau de caractères pile:
 
-```C
+```cpp
 class PileChar
 {
 private:
@@ -711,7 +711,7 @@ PileChar::~PileChar()
 L’opérateur d’affectation (=) est un opérateur de copie d’un objet vers un autre. L’objet affecté est déjà créé sinon c’est le constructeur de copie qui sera appelé.
 
 La forme habituelle d’opérateur d’affectation est la suivante :
-```C
+```cpp
 class T
 {
 public:
@@ -722,7 +722,7 @@ public:
 Cet opérateur renvoie une référence sur T afin de pouvoir l'utiliser avec d'autres affectations. En effet, l'opérateur d'affectation est associatif à droite a=b=c est évaluée comme a=(b=c). Ainsi, la valeur renvoyée par une affectation doit être à son tour modifiable.
 
 Donc pour une classe Date:
-```C
+```cpp
 Date& Date::operator = ( const Date &d)
 {
     // vérifions si on ne s’auto-copie pas!
@@ -740,7 +740,7 @@ Par contre, il faut faire très attention avec les classes qui manipulent de la 
 
 Pour la classe PileChar, la définition de l’opérateur = est la suivante :
 
-```C
+```cpp
 PileChar& PileChar::operator = ( const PileChar &p)
 {
     // vérifions si on ne s’auto-copie pas!
@@ -761,7 +761,7 @@ PileChar& PileChar::operator = ( const PileChar &p)
 ```
 
 Ce qui permettra d’écrire :
-```C
+```cpp
 PileChar p2; // Appel du constructeur par défaut pour créer pile
 p2 = p1; // Appel de l’opérateur d’affectation pour copier p1 dans p2
 ```
@@ -795,7 +795,7 @@ La première technique pour surcharger les opérateurs consiste à les considér
 
 Le principe est le suivant :
 
-```C
+```cpp
 A Op B se traduit par A.operatorOp(B)
 
 t1 == t2; // équivalent à : t1.operator==(t2)
@@ -804,7 +804,7 @@ t1 += t2; // équivalent à : t1.operator+=(t2)
 
 On surcharge les opérateurs ==, != et += pour la classe PileChar:
 
-```C
+```cpp
 class PileChar
 {
 private:
@@ -871,7 +871,7 @@ t1 + t2; // équivalent à : operator+(t1, t2)
 Les opérateurs externes doivent être déclarés comme étant des fonctions amies (friend) de la classe sur laquelle ils travaillent, faute de quoi ils ne pourraient pas manipuler les données membres de leurs opérandes.
 
 Exemple pour une classe T:
-```C
+```cpp
 class T
 {
 private:
@@ -901,7 +901,7 @@ t3 = t2 + t1; // idem car l’opérateur est symétrique
 ```
 
 Par exemple pour la classe Point:
-```C
+```cpp
 class Point
 {
 private:
@@ -951,7 +951,7 @@ Rappels: Un flux est un canal recevant (flux d’«entrée») ou fournissant (fl
 
 On surchargera les opérateurs de flux << et >> pour une classe quelconque, sous forme de fonctions amies, en utilisant ces «canevas»:
 
-```C
+```cpp
 ostream & operator<<(ostream & sortie, const type_classe & objet)
 {
     // Envoi sur le flux sortie des membres de objet en utilisant
@@ -972,7 +972,7 @@ istream & operator>>(istream & entree, type_classe & objet)
 
 Si on implémente la surcharge de l’opérateur de flux de sortie << pour qu’il affiche un objet Point de la manière suivante: (x,y), on pourra alors écrire:
 
-```C
+```cpp
 Point p0, p1(4, 0.0), p2(2.5, 2.5);
 
 cout << "P0 = " << p0 << endl;
@@ -988,7 +988,7 @@ P2 = (2.5,2.5)
 ```
 
 Pour obtenir cela, on écrira :
-```C
+```cpp
 ostream & operator<<(ostream & os, const Point & p)
 {
     os << "(" << p.x << "," << p.y << ")";
@@ -999,7 +999,7 @@ ostream & operator<<(ostream & os, const Point & p)
 
 Idem pour la surcharge de l’opérateur de flux d’entrée >> pour qu’il réalise la saisie d’un objet Point de la manière suivante : (x,y).
 
-```C
+```cpp
 cout << "Entrez un point : ";
 cin >> p0;
 
@@ -1021,7 +1021,7 @@ ERREUR de lecture !
 ```
 
 Pour obtenir cela, on écrira :
-```C
+```cpp
 istream & operator>>(istream & is, Point & p)
 {
     char c;
@@ -1061,7 +1061,7 @@ Un membre donnée statique doit être initialisé explicitement, à l’extérie
 
 On va utiliser un membre statique nbPoints pour compter le nombre d’objets Point créés à un instant donné. Il faut maintenant initialiser ce membre statique et compter/décompter le nombre d’objets créés et détruits. Tous les constructeurs de la classe Point doivent incrémenter le membre statique nbPoints!
 
-```C
+```cpp
 //Point.h
 
 class Point
@@ -1076,7 +1076,7 @@ public:
 };
 ```
 
-```C
+```cpp
 // Point.cpp
 int Point::nbPoints = 0; // initialisation d’un membre statique
 
@@ -1106,7 +1106,7 @@ Les fonctions membres statiques :
 On va utiliser une fonction membre statique compte() pour connaître le nombre d’objets Point existants à un instant donné.
 
 On déclare une fonction membre statique de la manière suivante :
-```C
+```cpp
 // Point.h
 class Point
 {
@@ -1120,7 +1120,7 @@ public:
 ```
 
 Il faut maintenant définir cette méthode statique:
-```C
+```cpp
 // Point.cpp
 // retourne le nombre d’objets Point existants à un instant donné
 int Point::compte()
@@ -1145,7 +1145,7 @@ On remarquera plusieurs choses importantes :
 
 L'utilisation des classes amies peut aussi traduire un défaut de conception (classes amies vs classes dérivées).
 
-```C
+```cpp
 class A
 {
 private:
@@ -1166,7 +1166,7 @@ void modifierA( int i)
 
 Il est aussi possible que toutes les fonctions membres d’une classe soient amies d’une autre classe.
 
-```C
+```cpp
 class A
 {
 private:
@@ -1213,7 +1213,7 @@ De manière générale, les fonctions inline (ou les macros) ont les caractéris
 - Avantage : plus rapide qu’une fonction (sauf si la taille du programme devient trop importante) ;
 - Inconvénients : comme le code est généré pour chaque appel, le programme binaire produit est plus volumineux. D’autre part, cela complique la compilation séparée.
 
-```C
+```cpp
 class Entier
 {
 private:
@@ -1313,7 +1313,7 @@ classDiagram
 E "1" <--> "1" F : association
 ```
 
-```C
+```cpp
 class F; // déclaration anticipée : F est une classe
 
 class E
@@ -1351,7 +1351,7 @@ Client "1" --> "*" Commande : association
 On utilisera des accesseurs get et set pour mettre en oeuvre la relation. Ici, il sera aussi nécessaire d'utiliser un conteneur côté Client pour gérer plusieurs (*) objets Commande.
 
 
-```C
+```cpp
 class Commande
 {
 private:
@@ -1374,7 +1374,7 @@ classDiagram
 A "1" o--> "1" B : Agrégation
 ```
 
-```C
+```cpp
 class B {};
 
 class A
@@ -1418,7 +1418,7 @@ La relation de composition (voir plus loin) ne serait pas un bon choix pour la r
 
 La déclaration (incomplète) de la classe Ligne intégrant la relation d’agrégation sera:
 
-```C
+```cpp
 // Ligne.h
 #ifndef LIGNE_H
 #define LIGNE_H
@@ -1443,7 +1443,7 @@ public:
 ```
 
 La définition (incomplète) de la classe Ligne est la suivante :
-```C
+```cpp
 // Ligne.cpp
 #include <iostream>
 #include <iomanip>
@@ -1480,7 +1480,7 @@ void Ligne::setQuantite(int quantite)
 
 Voici un exemple d’utilisation de ces deux classes :
 
-```C
+```cpp
 Article a1; // un objet Article
 Ligne l1; // un objet Ligne
 
@@ -1501,7 +1501,7 @@ classDiagram
 C "1" *--> "1" D : Composition
 ```
 
-```C
+```cpp
 class D {};
 
 class C
@@ -1548,7 +1548,7 @@ list ou map.
 
 On n’apporte aucune modification à la classe Ligne existante. On va donc maintenant déclarer (partiellement) la classe Commande:
 
-```C
+```cpp
 // Commande.h
 #ifndef COMMANDE_H
 #define COMMANDE_H
@@ -1577,7 +1577,7 @@ public:
 (3) Cette ligne est obligatoire ici car le compilateur a besoin de "connaître complètement" le type Ligne car des objets de ce type vont devoir être construits.
 
 La définition (incomplète) de la classe Commande est la suivante :
-```C
+```cpp
 // Commande.cpp
 #include <iostream>
 #include <iomanip>
@@ -1605,7 +1605,7 @@ void Commande::addLigne(Article *article, int quantite)
 
 Voici un exemple d’utilisation de ces deux classes :
 
-```C
+```cpp
 Article a1;
 Article gratuit;
 Commande c;
@@ -1626,7 +1626,7 @@ classDiagram
 B --|> A : Héritage
 ```
 
-```C
+```cpp
 class A {};
 class B : public A {};
 ```
@@ -1681,7 +1681,7 @@ Le constructeur de la classe dérivée doit intégralement prendre en charge la 
 
 On va définir une classe de base pour représenter toutes les figures : la classe Figure.
 
-```C
+```cpp
 #ifndef FIGURE_H
 #define FIGURE_H
 
@@ -1725,7 +1725,7 @@ Maintenant, il ne nous reste qu’à utiliser la redéfinition des méthodes des
 
 Rappel: Une redéfinition (overriding) permet de fournir une nouvelle définition d’une méthode d’une classe ascendante pour la remplacer.
 
-```C
+```cpp
 #ifndef TRIANGLE_H
 #define TRIANGLE_H
 
@@ -1756,7 +1756,7 @@ public:
 Une classe dérivée (ici la classe Triangle) peut appeler une méthode de la classe de base (ici Figure) de la manière suivante: Figure::toString()
 
 On peut écrire un programme de test où l’on va instancier un triangle :
-```C
+```cpp
 #include <iostream>
 
 using namespace std;
@@ -1795,7 +1795,7 @@ Traiter un type dérivé comme s’il était son type de base est appelé transt
 
 
 Transtypage «ascendant»
-```C
+```cpp
 class Forme { public: void dessiner() {} };
 class Cercle : public Forme {};
 class Triangle : public Forme {};
@@ -1815,7 +1815,7 @@ faireQuelqueChose(c);
 La conversion d’un pointeur sur un objet d’une classe générale vers un objet d’une classe spécialisée est un transtypage «descendant» (downcast). Le compilateur ne l’accepte pas et il faut forcer la conversion en utilisant l’opérateur de transtypage dynamic_cast:
 
 Transtypage «descendant» (downcast)
-```C
+```cpp
 class Animal { public: virtual ~Animal() {} };
 class Chien : public Animal {};
 class Chat : public Animal {};
@@ -1845,7 +1845,7 @@ classDiagram
 H ..> I : Dépendance
 ```
 
-```C
+```cpp
 class I {};
 
 class H
@@ -1909,7 +1909,7 @@ Ces différences sont ce qui engendre un comportement polymorphe.
 
 
 Tout d’abord, on va observer un comportement non polymorphe :
-```C
+```cpp
 #include <iostream>
 
 using namespace std;
@@ -1963,7 +1963,7 @@ je dessine une forme
 
 Pour obtenir un comportement polymorphe, on va déclarer virtuelle la méthode dessiner():
 
-```C
+```cpp
 #include <iostream>
 
 using namespace std;
@@ -2019,7 +2019,7 @@ Conclusion : Le C++ permet, par le polymorphisme, que des objets de types diffé
 
 On a vu que le constructeur de la classe dérivée prenait intégralement en charge la construction de l’objet en appelant le constructeur de la classe de base. L’appel des destructeurs peut poser quelques problèmes :
 
-```C
+```cpp
 class A
 {
 private:
@@ -2052,7 +2052,7 @@ L'affichage met en évidence un problème de "fuite" de mémoire. Le destructeur
 
 La solution : déclarer virtuel le destructeur de la classe de base. Avec la déclaration du destructeur de A en virtuel (virtual), le destructeur de B est correctement appelé.
 
-```C
+```cpp
 class A
 {
 private:
@@ -2112,13 +2112,13 @@ Par exemple, on ne sait pas programmer ce que doit faire la fonction dessiner() 
 En C++, une classe est dite abstraite si elle contient au moins une fonction virtuelle pure.
 Une fonction membre est dite virtuelle pure lorsqu’elle est déclarée de la façon suivante :
 
-```C
+```cpp
 virtual type nomMethode(paramètres) = 0;
 ```
 
 On ne peut pas instancier d’objet à partir d’une classe abstraite. Mais on le peut à partir d’une classe dérivée à condition qu’elle définisse complètement la méthode virtuelle pure.
 
-```C
+```cpp
 // La classe Forme ne peut pas être instanciée : elle est dite abstraite
 class Forme
 {
@@ -2165,7 +2165,7 @@ La gestion d’une exception est découpée en deux parties distinctes :
 
 Lancer une exception consiste à retourner une erreur sous la forme d’une valeur (message, code, objet exception) dont le type peut être quelconque (int, char*, MyExceptionClass, ...). Le lancement (ou déclenchement) se fait par l’instruction throw suivie d’une valeur :
 
-```C
+```cpp
 // lance (ou lève) une exception de type int comme un code d’erreur!
 throw -1;
 ```
@@ -2174,7 +2174,7 @@ L'exception peut être relancée en utilisant l'instruction: throw.
 
 Il faut au moins un bloc try et catch pour surveiller et attraper les exceptions. Dans le cas contraire, le système récupère l’exception et met fin au programme (appel immédiat de la fonction terminate).
 
-```C
+```cpp
 try {
     // ...
 }
@@ -2194,7 +2194,7 @@ En aucun cas il n'est possible de poursuivre l'exécution à la suite de la lign
 Les exceptions doivent être de préférence déclenchées par valeur, et attrapées par référence.
 
 Exemple : lancer et attraper une exception
-```C
+```cpp
 #include <iostream>
 #include <stdexcept> // pour std::range_error
 
@@ -2241,7 +2241,7 @@ La classe exception encapsule les propriétés et les méthodes fondamentales de
 
 Il est donc souvent préférable de créer son type d’exception qui hérite de la classe de base exception, déclarée dans l’entête <exception>. Cette classe possède une fonction membre virtuelle what() qu’il convient de redéfinir.
 
-```C
+```cpp
 class MonException : public exception
 {
 private:
@@ -2254,7 +2254,7 @@ public:
 ```
 
 Exemple :
-```C
+```cpp
 throw MonException("Il y a un problème !");
 ```
 
@@ -2291,7 +2291,7 @@ Le template de fonction est généralement appelé algorithme (comme la plupart 
 Exemple : fonction template
 On désire écrire une fonction mini() qui reçoit deux arguments et qui retourne le plus petit des deux. Pour éviter d’écrire autant de fonctions mini que de types à gérer, on va utiliser un template de fonction. Ce sera le compilateur qui «générera le code pour chaque type utilisé» (ici int et float):
 
-```C
+```cpp
 #include <iostream>
 
 using namespace std;
@@ -2328,14 +2328,14 @@ Exemple : spécialisation
 Par exemple dans l’exemple précédent, on ne peut pas utiliser la fonction template mini() avec le type char* (les chaînes de caractères en C n’admettent pas l’opérateur 
 inférieur <). Dans ce cas-là, on fera alors une spécialisation totale pour ce type :
 
-```C
+```cpp
 template <> const char *mini( const char *a, const char *b)
 {
     return (strcmp( a, b ) < 0)? a : b;
 }
 ```
 
-```C
+```cpp
 // Exemple :
 cout << mini("hello", "world") << endl;
 ```
@@ -2343,7 +2343,7 @@ cout << mini("hello", "world") << endl;
 Exemple : une classe template
 On désire réaliser une classe conteneur de type Tableau. Là encore, il faudrait réécrire cette classe pour chaque type à collecter. On va donc créer une classe template unique. Ce sera le compilateur qui «générera le code pour chaque type utilisé» (ici int et float):
 
-```C
+```cpp
 #include <iostream>
 
 using namespace std;
