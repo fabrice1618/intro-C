@@ -1,12 +1,12 @@
 # Part 3: Les chaines de caractères, les tableaux
 
-Dans de très nombreuses situations les types de base s’avèrent insuffisants pour permettre de traiter un problème : il peut être nécessaire, par exemple, de stocker un certain nombre de valeurs en mémoire afin que des traitements similaires leurs soient appliqués.
+Dans de très nombreuses situations les types de base s’avèrent insuffisants pour permettre de traiter un problème : il peut être nécessaire, par exemple, de stocker un certain nombre de valeurs en mémoire afin que des traitements similaires leur soient appliqués.
 
 Dans ce cas, il est impensable d’avoir recours à de simples variables car tout traitement itératif serait inapplicable. D’autre part, il s’avère intéressant de pouvoir regrouper ensemble plusieurs variables afin de les manipuler comme un tout.
 
 Pour répondre à tous ces besoins, le langage C/C++ comporte la notion de **type agrégé** en utilisant les **tableaux**. 
 
-Les tableaux sont des **conteneurs** ( _container_ ), c’est-à-dire est un **objet qui contient d’autres objets**.
+Les tableaux sont des **conteneurs** ( _container_ ), c’est-à-dire un **objet qui contient d’autres objets**.
 
 ```C
 int tab[5];     // Déclare un tableau de 5 entiers, avec un index de 0 à 4
@@ -16,9 +16,9 @@ int tab[5];     // Déclare un tableau de 5 entiers, avec un index de 0 à 4
 
 En C/C++, les **chaînes de caractères** sont délimitées par des double quote ("). "Hello world !\n" est donc une chaîne de caractères. Le code \n est un “caractère spécial” indiquant le passage à une nouvelle ligne ( _newline_ ).
 
-Les **chaînes de caractères** contiennent donc des caractères! En C/C++, ils sont codés par défaut en ASCII (sur 8 bits soit un octet). Un **caractère** est délimité par des guillements simples (’). En C/C++, un **caractères** est stocké dans une variable de type char.
+Les **chaînes de caractères** contiennent donc des caractères! En C/C++, ils sont codés par défaut en ASCII (sur 8 bits soit un octet). Un **caractère** est délimité par des guillemets simples (’). En C/C++, un **caractères** est stocké dans une variable de type char.
 
-Une **chaîne de caractères** est délimitée par un caracère spécial de **fin de chaîne** : le caractère nul qui a pour valeur 0 ou ’\0’. Il est automatiquement ajouté lorsqu’on utilise la notation ("").
+Une **chaîne de caractères** est délimitée par un caractère spécial de **fin de chaîne** : le caractère nul qui a pour valeur 0 ou ’\0’. Il est automatiquement ajouté lorsqu’on utilise la notation ("").
 
 ```bash
 $ man ascii
@@ -30,20 +30,20 @@ En C, il n’y a pas de type dédié et on utilisera des tableaux de caratères.
 
 ```C
 // une chaîne de caractères délimitée par un fin de chaîne (le fin de chaîne est ajouté automatiquement ici)
-char nom[] = "Robert"; // la taille est calculée automatiquement (ici 6+1 = 7 carctères)
+char nom[] = "Robert"; // la taille est calculée automatiquement (ici 6+1 = 7 caractères)
 
 // un autre tableau de 6 caractères peut stocker une chaîne de 5 caractères (6-1 pour le fin de chaîne)
 char autre[6];
 
 // un tableau de caractères (ce n’est pas à proprement parler une chaîne de caractères 
 // car il n’y a pas de fin de chaîne )
-char tab[4] = { ’a’, ’b’, ’c’, ’d’ };
+char tab[4] = { 'a', 'b', 'c', 'd' };
 
 // une chaîne de caractères (il y a le fin de chaîne)
-char chaine[4] = { ’a’, ’b’, ’c’, ’\0’ };
+char chaine[4] = { 'a', 'b', 'c', '\0' };
 
 // Un simple caractère
-char lettre = ’A’; // le caractère ASCII ’A’ soit 0x41
+char lettre = 'A'; // le caractère ASCII 'A' soit 0x41
 ```
 
 ### A2 - Opérations sur les chaînes de caractères
@@ -79,20 +79,20 @@ scanf("%s", &msg[0]); // %s pour une chaîne mais attention au dépassement de t
 scanf("%15s", &msg[0]); // on peut limiter le nombre de caractères saisis (ici 15+1 = 16)
 
 // si votre saisie comporte des espaces, vous pouvez utiliser :
-// une expression rationnelle (entre crochets) acceptant tous les caractères 
+// un ensemble de caractères (entre crochets) acceptant tous les caractères 
 // sauf (^) le retour à la ligne (\n) :
-scanf("%15[^\n]s", &msg[0]);
+scanf("%15[^\n]", &msg[0]);
 
 // ou la fonction fgets
 fgets(&msg[0], 16, stdin); // attention fgets stocke le retour à ligne
 ```
 
-_Sous Linux, vous pouvez indiquer la fin d’un flux en combinant les touches_ Ctrl _+_ d _qui indiquera qu’il n’y a plus de saisie. Vous pouvez aussi stopper le programme avec_ Ctrl _+_ z _ou l’interrompre avec_ Ctrl _+_ c.
-Les caractères tapés ne sont pas directement transmis au programme, mais placés (par le système) dans un tampon ( _buffer_ ). Il est possible qu’il reste des caractères d’une saisie précèdente et donc vous aurez besoin de vider le _buffer_ avant de (re)faire une saisie. La méthode pour vider le buffer clavier ( _stdin_ ) consiste à consommer tous les caractères présents dans ce buffer jusqu’à ce qu’il soit vide :
+_Sous Linux, vous pouvez indiquer la fin d’un flux en combinant les touches_ Ctrl _+_ d _qui indiquera qu’il n’y a plus de saisie. Vous pouvez aussi suspendre le programme avec_ Ctrl _+_ z _ou l’interrompre avec_ Ctrl _+_ c.
+Les caractères tapés ne sont pas directement transmis au programme, mais placés (par le système) dans un tampon ( _buffer_ ). Il est possible qu’il reste des caractères d’une saisie précédente et donc vous aurez besoin de vider le _buffer_ avant de (re)faire une saisie. La méthode pour vider le buffer clavier ( _stdin_ ) consiste à consommer tous les caractères présents dans ce buffer jusqu’à ce qu’il soit vide :
 
 ```C
 int c = 0;
-while ((c = getchar()) != ’\n’ && c != EOF);
+while ((c = getchar()) != '\n' && c != EOF);
 
 // Ou :
 scanf("%*[^\n]");
@@ -105,7 +105,7 @@ _EOF signifie End Of File. Pour générer un EOF avec le clavier, il suffit de t
 Pour l’affichage des chaînes de caractère, on utilise printf() en C/C++ :
 ```C
 char msg[] = "Bonjour"; // chaîne de caractères 
-printf("msg : %s contient %d caractères\n", msg, strlen(msg)); // %s pour une chaîne
+printf("msg : %s contient %zu caractères\n", msg, strlen(msg)); // %s pour une chaîne
 printf("premier caractère : %c\n", msg[0]); // %c pour un simple caractère
 ```
 
@@ -114,7 +114,7 @@ vidage de ce tampon à l’aide de la fonction fflush(stdout) ou carrément ne p
 
 ## B - Les tableaux
 
-Un **tableau** est un **ensemble d’éléments de même type** désignés par un identificateur unique (un nom). Chaque élément est repéré par une valeur entière appelée **indice** (ou index) indiquant sa position dans l’ensemble. Les tableaux sont toujours à bornes statiques et leur indiçage démarre toujours à partir de 0.
+Un **tableau** est un **ensemble d’éléments de même type** désignés par un identificateur unique (un nom). Chaque élément est repéré par une valeur entière appelée **indice** (ou index) indiquant sa position dans l’ensemble. Les tableaux classiques sont à bornes statiques (hors tableaux de taille variable, voir plus bas) et leur indiçage démarre toujours à partir de 0.
 
 ### B1 - Déclarations de tableaux
 
@@ -133,19 +133,19 @@ Déclaration et initialisation de tableaux en C/C++ :
 int notes[1000] = {0}; // un tableau de 1000 int initialisé à 0
 float f[1000] = {0.}; // un tableau de 1000 float initialisé à 0
 
-int coefficients[4] = { ’1’, ’2’, ’2’, ’4’ }; // un tableau de 4 entiers
+int coefficients[4] = { 1, 2, 2, 4 }; // un tableau de 4 entiers
 
 // La dimension d’un tableau peut être omise si le compilateur peut en définir la valeur
 float t[] = {2., 7.5, 4.1}; // tableau de 3 éléments
 
-// Et seulement avec le compilateur g++ :
-// On peut utiliser une variable
+// Depuis C99 (tableaux de taille variable, ou VLA), on peut utiliser une variable
+// mais sans initialisation à la déclaration :
 int nbProduits = 1000;
-int stock[nbProduits] = {0};
+int stock[nbProduits];
 // et une saisie
 int nbCases;
 scanf("%d", &nbCases);
-int cases[nbCases] = {0}; // certaines versions n’admettent pas l’initialisation
+int cases[nbCases];
 ```
 Sinon il vous faudra le faire manuellement :
 ```C
@@ -159,12 +159,12 @@ for (i=0;i<nbEleves;i++) {
     }
 
 // Avec la fonction memset :
-memset(&presences[0], 0, 30* sizeof ( int ));
+memset(&presences[0], 0, nbEleves * sizeof ( int )); // il faut inclure string.h
 ```
 
 ### B2 - Les tableaux à plusieurs dimensions
 
-- _Contrairement à beaucoup d’autres langages, il n’existe pas en_ C _de véritable notion de tableaux multidimentionnels. De tels tableaux se définissent par composition de tableaux, c’est à dire que les éléments sont eux-mêmes des tableaux._
+- _Contrairement à beaucoup d’autres langages, il n’existe pas en_ C _de véritable notion de tableaux multidimensionnels. De tels tableaux se définissent par composition de tableaux, c’est à dire que les éléments sont eux-mêmes des tableaux._
 
 ```C
 // tableau à 2 dimensions de 2 lignes et 5 colonnes :
@@ -179,7 +179,7 @@ char noms[][16] = {
     {"alphonse"} 
 };
 
-int x[5][12][7]; // tableau a 3 dimensions
+int x[5][12][7]; // tableau à 3 dimensions
 ```
 ### B3 - Parcourir un tableau
 
@@ -200,7 +200,7 @@ for (i=0;i<nbQuestions;i++) {
     }
 ```
 
-Le plus grand danger dans la manipulation des tableaux est d’accéder en écriture en dehors du tableau. Cela provoque un accès mémoire interdit qui n’est pas contrôlé au moment de la compilation. Par contre, lors de l’exécution, cela provoquera une exception de violation mémoire ( segmentation fault ) qui se traduit généralement par une sortie prématurée du programme avec un message "Erreur de segmentation".
+Le plus grand danger dans la manipulation des tableaux est d’accéder en écriture en dehors du tableau. Cela provoque un accès mémoire interdit qui n’est pas contrôlé au moment de la compilation. Par contre, lors de l’exécution, le comportement est indéfini : cela peut provoquer une exception de violation mémoire ( segmentation fault ) qui se traduit généralement par une sortie prématurée du programme avec un message "Erreur de segmentation".
 
 ### B4 - Les tableaux et les pointeurs
 
@@ -226,7 +226,7 @@ La dimension d’un tableau peut être omise dans 2 cas :
     // la fonction fct admet en parametre
     void fct( int t[]) // un tableau d’entiers qui existe déjà
 ```    
-Lorsque le nom d’un tableau constitue l’argument d’une fonction, c’est l’adresse du premier élément qui est transmise. Ses élément ne sont donc pas recopiés. Lorsque l’on passe un tableau en paramètre d’une fonction, il n’est pas possible de connaître sa taille et il faudra donc lui passer aussi sa taille.
+Lorsque le nom d’un tableau constitue l’argument d’une fonction, c’est l’adresse du premier élément qui est transmise. Ses éléments ne sont donc pas recopiés. Lorsque l’on passe un tableau en paramètre d’une fonction, il n’est pas possible de connaître sa taille et il faudra donc lui passer aussi sa taille.
 
 Utilisation des pointeurs avec les tableaux :
 ```C
@@ -247,11 +247,11 @@ p2 += 2; // p2 pointe sur le 4eme élément du tableau (indice 3)
 printf("%d ou %d\n", *p2, t[3]); // affiche 6 ou 6
 
 // on peut utiliser les [] sur un pointeur :
-p1[1] = 8; // identique à : *(p1+1) = 8; ou a : t1[1] = 8;
+p1[1] = 8; // identique à : *(p1+1) = 8; ou à : t[1] = 8;
 printf("%d\n", t[1]); // affiche 8
 
 // et inversement :
-*(t1+1) = 10; // identique à : t1[1] = 10;
+*(t+1) = 10; // identique à : t[1] = 10;
 printf("%d\n", t[1]); // affiche 10
 ```
 
@@ -265,7 +265,7 @@ quel ordre et selon quels critères il faut trier le tableau.
 La fonction de comparaison a le prototype suivant :
 int compareValeurs(const void* val1, const void* val2)
 
-Elle reçoit en argument deux pointeurs val1 et val2, et retourne un entier. val1 et val2 sont des pointeurs constants sur les éléments à comparer. Le const empêchera la fonction de comparaison de modifier le contenu du tableau pendant le tri. Le type void * est ici obligatoire car la fonction ne peut pas connaître avant le type des éléments à comparer. Elle utilise donc des pointeurs génériques (void *) qu’il faudra “caster” (transtyper) vers les types désirés.
+Elle reçoit en argument deux pointeurs val1 et val2, et retourne un entier. val1 et val2 sont des pointeurs sur des données constantes (les éléments à comparer). Le const empêchera la fonction de comparaison de modifier le contenu du tableau pendant le tri. Le type void * est ici obligatoire car la fonction ne peut pas connaître avant le type des éléments à comparer. Elle utilise donc des pointeurs génériques (void *) qu’il faudra “caster” (transtyper) vers les types désirés.
 
 Si la fonction de comparaison est <=, alors à la fin du tri du tableau a[0..n-1] les éléments sont réordonnés de telle manière que a[0] <= a[1] <= ... <= a[n-1]. 
 
@@ -298,7 +298,7 @@ En pratique, pour trier un tableau valeurs contenant nbValeurs éléments, on do
 - La taille en octets de chaque élément: sizeof(valeurs[0])
 - Le nom de la fonction de comparaison: compareEntiers
 
-Pour rechercher des valeurs dans un tableau, vous pouvez utiliser la fonction bsearch() de la bibliothèque C standard, déclarée dans le fichier <stdlib.h>. Cette fonction, qui ressemble beaucoup à qsort(), permet d’effectuer une recherche dichotomique. bsearch() recherche une valeur dans un tableau initialement trié et prend en argument l’objet cherché (la clé), le tableau, et la fonction de comparaison qui permet de savoir si un élément donné est situé avant ou après la clé, ou bien est égal à la clé.
+Pour rechercher des valeurs dans un tableau, vous pouvez utiliser la fonction bsearch() de la bibliothèque C standard, déclarée dans le fichier <stdlib.h>. Cette fonction, qui ressemble beaucoup à qsort(), permet d’effectuer une recherche dichotomique. bsearch() recherche une valeur dans un tableau initialement trié et prend en argument l’objet cherché (la clé), le tableau, son nombre d’éléments, la taille d’un élément et la fonction de comparaison qui permet de savoir si un élément donné est situé avant ou après la clé, ou bien est égal à la clé.
 
 ### B6 - Les tableaux dynamiques
 
@@ -313,7 +313,7 @@ T = ( int *)malloc( sizeof( int ) * 10); // alloue 4 * 10 octets en mémoire
 // initialise le tableau avec des 0
 for ( int i=0;i<10;i++) {
     *(T+i) = 0; // les 2 écritures sont possibles
-    T[i] = 0; // identique à la ligne précèdente
+    T[i] = 0; // identique à la ligne précédente
     }
 
 // ou avec la fonction memset
@@ -349,7 +349,7 @@ Rob Pike (ancien chercheur des Laboratoires Bell et maintenant ingénieur chez G
 
 **Question 27.** Quelle est la taille en octets d’un tableau de 100 entiers (int)?
 
-**Question 28.** Dans la déclaration int t[10]? Que représente réellement la variable t?
+**Question 28.** Dans la déclaration int t[10], que représente réellement la variable t?
 
 **Question 29.** Que fait l’instruction t[5] = 2;?
 

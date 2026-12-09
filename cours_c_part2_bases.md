@@ -28,7 +28,7 @@ bool ouvert = true; // bool pour les variables logiques (booléenes)
 int main()
 {
     printf("Nombre de tours: %d\n", nombreDeTours);
-    printf("Temps de voll: %3.1f\n", tempsDeVol);
+    printf("Temps de vol: %3.1f\n", tempsDeVol);
     printf("Prénom: %s\n", prenom);
     printf("Caractere: %c\n", pointDecimal);
     printf("Robinet: %s\n", ouvert ? "Ouvert" : "Fermé" );
@@ -48,18 +48,18 @@ Type | Valeurs | Commentaire
  [signed] short [int] | -32768 à +32767 | 2 octets mais en entier relatif
  unsigned int | 0 à 4.295e9 | 4 octets
  [signed] int | -2.147e9 à +2.147e9 | 4 octets mais en entier relatif
- unsigned long [int] | 0 à 4.295e9 | entier sur 4 octets ou plus ; sur PC identique à "int"
- [signed] long [int] | -2.147e9 à -2.147e9 | idem mais en entier relatif
+ unsigned long [int] | 0 à 4.295e9 | entier sur 4 octets ou plus ; sous Linux 64 bits : 8 octets (0 à 18.4e18)
+ [signed] long [int] | -2.147e9 à +2.147e9 | idem mais en entier relatif (sous Linux 64 bits : 8 octets, -9.2e18 à +9.2e18)
  unsigned long long [int] | 0 à 18.4e18 | sur 8 octets
- [signed] long long [int] | -9.2e18 à -9.2e18 | sur 8 octets mais en entier relatif
+ [signed] long long [int] | -9.2e18 à +9.2e18 | sur 8 octets mais en entier relatif
 
 ### B2 - Les types à virgule flottante :
 
 Type | Précision | Format
 ---------|----------|---------
- float | environ 6 chiffres de précision et un exposant qui va jusqu’à ±10 ±^38 | Codage IEEE sur 4 octets
- double | environ 10 chiffres de précision et un exposant qui va jusqu’à ±10 ±^308 | Codage IEEE sur 8 octets
- long double |  | Codé sur 10 octets
+ float | environ 6 chiffres de précision et un exposant qui va jusqu’à ±10^38 | Codage IEEE sur 4 octets
+ double | environ 15 chiffres de précision et un exposant qui va jusqu’à ±10^308 | Codage IEEE sur 8 octets
+ long double | environ 18 chiffres de précision | Codage étendu sur 80 bits (10 octets utiles, stocké sur 12 ou 16 octets)
 
 ### B3 - Les constantes :
 
@@ -74,9 +74,9 @@ Type | Précision | Format
        const double pi = 3.1415; // en C++ et en C ISO
 ```
 
-### B4 - La définition de synonymes de types typdedef:
+### B4 - La définition de synonymes de types typedef:
 
-Le mot réservé typedef permet simplement la définition de **synonyme de type** qui peut ensuite être utilisé à la place d’un nom de type. typedef est très utilisé car cela rend les code sources portables et lisibles, donc plus facile à maintenir et à faire évoluer.
+Le mot réservé typedef permet simplement la définition de **synonyme de type** qui peut ensuite être utilisé à la place d’un nom de type. typedef est très utilisé car cela rend les codes sources portables et lisibles, donc plus faciles à maintenir et à faire évoluer.
 
 ```C
 typedef int entier;
@@ -182,8 +182,8 @@ Un nom de variable est un nom principal (surtout pas un verbe) suffisamment élo
 - Certaines abréviations sont admises quand elles sont d’usage courant : nbre(ou nb), max, min, ...
 - Les lettres i, j, k utilisées seules sont usuellement admises pour les indices de boucles.
 - Un nom de variable doit être uniquement composé de lettres, de chiffres et de "souligné" (_). 
-- Les noms débutant par le caractère "souligné" (_) sont réservés au système, et à la bibliothèque C. Les noms débutants par un double "souligné" (__) sont réservés aux constantes symboliques privées (#define...) dans les fichiers d’en-tête (.h).
-- Il est déconseillé de différencier deux identificateurs uniquement par le type de lettre (minuscule/majuscule). Les identificateurs doivent se distinguer par au moins deux caractères, parmi les 12 premiers, car pour la plupart des compilateurs seuls les 12 premiers symboles d’un nom sont discriminants.
+- Les noms débutant par le caractère "souligné" (_) sont réservés au système et à la bibliothèque C (au moins dans la portée globale). Les noms contenant un double "souligné" (__) ou débutant par un "souligné" suivi d’une majuscule sont réservés à l’implémentation dans tous les cas.
+- Il est déconseillé de différencier deux identificateurs uniquement par le type de lettre (minuscule/majuscule). Les identificateurs doivent se distinguer par au moins un caractère parmi les 31 premiers, car la norme ne garantit que 31 caractères significatifs pour un nom (63 depuis C99).
 - Les mots clés du langage sont interdits comme noms.
 - _l’objectif de respecter des règles de codage est d’augmenter la lisibilité des programmes en se rapprochant le plus possible d’expressions en langage naturel._
 
@@ -248,7 +248,7 @@ La brique de base la plus élémentaire d’un programme est une **expression**.
 
 exemple: longueur = 40;
 - \<longueur\> ou **lvalue** (left value) : est un élément de syntaxe C pouvant être écrit à gauche d'un opérateur d'affectation (=). Une lvalue doit être un emplacement de stockage en mémoire d'un type précis et modifiable.
-- <40> or **rvalue** (right value) : une rvalue est un élément de syntaxe C pouvant être écrit à droite d'un opérateur d'affectation. une rvalue est une valeur d'un type précis mains qui n'a pas forcement de zone de stockage en mémoire. Cela peut être une valeur, une constante, une variable, une expression...
+- <40> ou **rvalue** (right value) : une rvalue est un élément de syntaxe C pouvant être écrit à droite d'un opérateur d'affectation. une rvalue est une valeur d'un type précis mais qui n'a pas forcément de zone de stockage en mémoire. Cela peut être une valeur, une constante, une variable, une expression...
 
 On utilise aussi des opérateurs dans une instruction :
 
@@ -292,7 +292,7 @@ else
     printf("FAUX !\n");
 
 // Attention : a++ != 5 n’est pas évalué donc (a n’est pas incrémenté) 
-// car 1 < 0 et et donc toujous FAUX dans un ET
+// car 1 < 0 et donc toujours FAUX dans un ET
 if ( 1 < 0 && a++ != 5 ) 
     printf("VRAI !\n");
 else 
@@ -301,7 +301,7 @@ else
 printf("a = %d\n", a); // Affichera toujours : a = 0 !!!
 ```
 
-Il ne faut pas confondre les opérateurs logiques avec les opérateurs bit à bit. Pour les opérateurs bit à bit, il est conseillé d’utiliser la représentation en hexadécimale :
+Il ne faut pas confondre les opérateurs logiques avec les opérateurs bit à bit. Pour les opérateurs bit à bit, il est conseillé d’utiliser la représentation en hexadécimal :
 
 ```C
 unsigned char a = 1; unsigned char b = 0;
@@ -365,13 +365,13 @@ L’ **opérateur ternaire** ? ressemble au if(...) {...} else {...} mais joue u
 int age = 1; 
 int parite; /* un booléen */
 
-printf("J’ai %d an%c\n", age, age > 1? ’s’ : ’’); // J’ai 1 an
+printf("J’ai %d an%s\n", age, age > 1 ? "s" : ""); // J’ai 1 an
 printf("Je suis %s\n", age >= 18? "majeur" : "mineur"); // Je suis mineur
 parite = (age%2 == 0? 1 : 0 );
 printf("Parité = %d\n\n", parite); // Parité = 0
 
 age = 20;
-printf("J’ai %d an%c\n", age, (age > 1)? ’s’ : ’’); // J’ai 20 ans
+printf("J’ai %d an%s\n", age, (age > 1) ? "s" : ""); // J’ai 20 ans
 printf("Je suis %s\n", (age >= 18)? "majeur" : "mineur"); // Je suis majeur
 parite = (age%2 == 0? 1 : 0 );
 printf("Parité = %d\n", parite); // Parité = 1
@@ -384,7 +384,7 @@ Liste des opérateurs du plus prioritaire au moins prioritaire :
 - () (conversion de type)
 - \* / % (multiplication, division, modulo)
 - \+ - (addition et soustraction)
-- << >> (décalages et envoi sur flots)
+- << >> (décalages de bits)
 - < <= > >= (comparaisons)
 - == != (comparaisons)
 - & (ET bit à bit)
@@ -393,7 +393,7 @@ Liste des opérateurs du plus prioritaire au moins prioritaire :
 - && (ET logique)
 - || (OU logique)
 - (? : ) (expression conditionnelle ou opérateur ternaire)
-- = *= /= %= += = «= »= &= |= ~=
+- = *= /= %= += -= <<= >>= &= ^= |=
 - , (mise en séquence d’expressions)
 
 
@@ -402,7 +402,7 @@ Quelques exemples :
 1. y = (x+5) est équivalent à : y = x+5 car l’opérateur + est prioritaire sur l’opérateur d’affectation =.
 2. (i++) * (n+p) est équivalent à : i++ * (n+p) car l’opérateur ++ est prioritaire sur *. En revanche,     * est prioritaire sur +, de sorte qu’on ne peut éliminer les dernières parenthèses.
 3. moyenne = 5 + 10 + 15 / 3 donnera 20 ( / est plus prioritaire que le + ). Il faut alors imposer l’ordre en l’indiquant avec des parenthèses : moyenne = (5 + 10 + 15) / 3
-4. _Important :_ Si deux opérateurs possèdent la même priorité, C exécutera les opérations de la gauche vers la droite (sauf pour les opérateurs suivants où l’ordre est de la droite vers la gauche : ++(unaire) ~(inverseur bit à bit) !(inverseur logique) --(unaire) &(prise d’adresse) *(indirection) (? :) et = *= /= %= += = «= »= &= |= ~=).
+4. _Important :_ Si deux opérateurs possèdent la même priorité, C exécutera les opérations de la gauche vers la droite (sauf pour les opérateurs suivants où l’ordre est de la droite vers la gauche : ++(unaire) ~(inverseur bit à bit) !(inverseur logique) --(unaire) &(prise d’adresse) *(indirection) (? :) et = *= /= %= += -= <<= >>= &= ^= |=).
 5. L’ordre des opérateurs n’est donc pas innocent. En effet :3/6*6 donnera 0 alors que 3*6/6 donnera 3!
    
 Conclusion : comme il est difficile de se rappeler de l’ensemble des priorités des opérateurs, le programmeur préfère coder explicitement en utilisant des parenthèses afin de s’éviter des surprises. Cela améliore aussi la lisibilité.
@@ -439,7 +439,7 @@ $ ./tester-age
 13
 ```
 
-On écrit donc le mot-clef if, la traduction en anglais de « **si** », puis on met entre parenthèses la condition à tester, à savoir age < 10. On n’oublie pas de de mettre des accolades.
+On écrit donc le mot-clef if, la traduction en anglais de « **si** », puis on met entre parenthèses la condition à tester, à savoir age < 10. On n’oublie pas de mettre des accolades.
 
 Les opérateurs de comparaison:
 
@@ -474,15 +474,15 @@ int main()
 {
     const double conversion = 2.54; // nombre de cm pour un pouce (inch)
     int longueur = 1; // longueur (en cm ou en in)
-    char unite = 0; // ’c’ pour cm ou ’i’ pour inch
+    char unite = 0; // 'c' pour cm ou 'i' pour inch
 
     printf("Donnez une longueur suivi de l’unité (c ou i):\n");
     scanf("%d %c", &longueur, &unite );
 
-    if (unite == ’i’)
+    if (unite == 'i')
         printf( "%d in == %f cm\n", longueur, conversion*longueur );
     else
-        printf( "%d cm == %f cm\n", longueur, longueur/conversion );
+        printf( "%d cm == %f in\n", longueur, longueur/conversion );
 }
 ```
 
@@ -492,10 +492,10 @@ ce que l’utilisateur désirait. Un programme doit se comporter de manière sen
 
 Conversion cm/inch (version 2):
 ```C
-if (unite == ’i’)
+if (unite == 'i')
     printf( "%d in == %f cm\n", longueur, conversion*longueur );
-else if (unite == ’c’)
-    printf( "%d cm == %f cm\n", longueur, longueur/conversion );
+else if (unite == 'c')
+    printf( "%d cm == %f in\n", longueur, longueur/conversion );
 else
     printf( "Désolé, je ne connais pas cette unité %c\n", unite );
 ```
@@ -508,17 +508,17 @@ int main()
 {
     const double conversion = 2.54; // nombre de cm pour un pouce (inch)
     int longueur = 1; // longueur (en cm ou en in)
-    char unite = 0; // ’c’ pour cm ou ’i’ pour inch
+    char unite = 0; // 'c' pour cm ou 'i' pour inch
 
     printf("Donnez une longueur suivi de l’unité (c ou i):\n");
     scanf("%d %c", &longueur, &unite );
 
     switch (unite) {
-    case ’i’:
+    case 'i':
         printf( "%d in == %f cm\n", longueur, conversion*longueur );
         break;
-    case ’c’:
-        printf( "%d cm == %f cm\n", longueur, longueur/conversion );
+    case 'c':
+        printf( "%d cm == %f in\n", longueur, longueur/conversion );
         break;
     default:
         printf( "Désolé, je ne connais pas cette unité %c\n", unite );
@@ -531,7 +531,7 @@ L’instruction switch utilisée ici sera toujours plus claire que des instructi
 
 Vous devez garder en mémoire ces particularités quand vous utilisez un switch:
 - la valeur utilisée pour le switch() doit être un entier, un char ou une énumération (on verra cela plus tard). Vous ne pourrez pas utiliser une chaine par exemple.
-- les valeurs des étiquettes utilisées dans les case doivent être des expressions constantes (voir plus loin).vous ne pouvez pas utiliser de variables.
+- les valeurs des étiquettes utilisées dans les case doivent être des expressions constantes (voir plus loin). Vous ne pouvez pas utiliser de variables.
 - vous ne pouvez pas utiliser la même valeur dans deux case
 - vous pouvez utiliser plusieurs case menant à la même instruction
 - l’erreur la plus fréquente dans un switch est l’oubli d’un break pour terminer un case. Comme ce n’est pas une obligation, le compilateur ne détectera pas ce type d’erreur.
@@ -559,7 +559,7 @@ if (estPasCher) {
 
 La variable estPasCher est appelée une **variable booléenne** ou un **booléen** de type bool car elle ne peut être que vraie ou fausse, ce qui correspond en C aux valeurs true(pour vrai) et false(pour faux).
 
-_N’oublier pas que le type bool est natif en C++. Par contre en C, il faut inclure stdbool.h pour pouvoir l’utiliser._
+_N’oubliez pas que le type bool est natif en C++. Par contre en C, il faut inclure stdbool.h pour pouvoir l’utiliser._
 
 Il est bien sûr possible d’utiliser des opérateurs booléens (les opérateurs && et || ) pour combiner des conditions et les valeurs booléennes sont également utilisables.
 
@@ -626,7 +626,7 @@ Il existe aussi une boucle **do ... while** à la différence près que cette bo
 ```C
 // faire
 do {
-    printf( "%d\t%d\n", i, i * i ); // affiche i et son carré séparés par unetabulation
+    printf( "%d\t%d\n", i, i * i ); // affiche i et son carré séparés par une tabulation
     ++i; // on incrémente le nombre et on recommence
 }
 while (i < 100); // tant que i est inférieur strict à 100
@@ -636,7 +636,7 @@ Donc écrire une boucle est simple. Mais cela peut s’avérer dangereux :
 - Que se passerait-il si i n’était pas initialisé à 0? Voilà une première raison qui démontre que les variables non initialisées sont une source d’erreurs courante.
 - Que se passerait-il si on oubliait l’instruction ++i? On obtient une boucle infinie (un programme qui ne “répond” plus). Il faut éviter au maximum d’écrire des boucles infinies. 
 
-Itérer sur une suite de nombres est si courant en C/C++ que l’on dispose d’une instruction spéciale pour le faire. C’est l’instruction for qui très semblable à while sauf que la gestion de la variable de contrôle de boucle est concentrée sur une seule ligne plus facile à lire et à comprendre. Il existe toujours
+Itérer sur une suite de nombres est si courant en C/C++ que l’on dispose d’une instruction spéciale pour le faire. C’est l’instruction for qui est très semblable à while sauf que la gestion de la variable de contrôle de boucle est concentrée sur une seule ligne plus facile à lire et à comprendre. Il existe toujours
 une instruction while équivalente à une instruction for.
 
 L’instruction for concentre : **une zone d’initialisation, une zone de condition et une zone d’opération d’incrémentation**. N’utilisez while que lorsque ce n’est pas le cas.
@@ -656,35 +656,38 @@ int main()
     en incrémentant i après chaque exécution du bloc d’instruction (opération d’incrémentation) 
     */
     for ( int i = 0; i < 100; i++)
-        printf( "%d\t%d\n", i, pow(i, 2) ); // affiche i et son carré séparés par une tabulation
+        printf( "%d\t%.0f\n", i, pow(i, 2) ); // affiche i et son carré séparés par une tabulation
 
     return 0;
 }
 
 ```
 
-+ Ici, on utilise la fonction puissance (pow) de la bibliothèque mathématique. Pour cela, il faut inclure math.h en C puis effectuer l’édition des liens avec l’option -lm (ce qui est fait par défaut maintenant).
++ Ici, on utilise la fonction puissance (pow) de la bibliothèque mathématique. Pour cela, il faut inclure math.h en C puis effectuer l’édition des liens avec l’option -lm (par exemple : gcc -o carres carres.c -lm).
 
 ## K - La conversion de type (transtypage)
 
-Le compilateur ne peut appliquer des opérateurs qu’à des opérandes de même type. Par exemple, il n’existe pas d’addition pour : 2 + 1.5 car 2 est un entier et 1.5 est un flottant. Il faudra donc réaliser une conversion de type ( _cast_ ). De la même manière, on ne pourra pas affecter une variable avec un type différent. Une conversion ou promotion de type est un transtypage ( _cast_ ).
+Les opérateurs s’appliquent à des opérandes de même type. Par exemple, l’addition 2 + 1.5 mélange un entier et un flottant : le compilateur doit d’abord réaliser une conversion de type ( _cast_ ). De la même manière, l’affectation d’une valeur à une variable de type différent provoque une conversion. Une conversion ou promotion de type est un transtypage ( _cast_ ).
 
 Il existe deux types de transtypages :
-- sans perte : int → float (2 devient 2.0)
+- sans perte (en général) : int → double (2 devient 2.0)
 - avec perte : float → int (1.5 devient 1)
 
-Les conversions peuvent être automatiques ou implicites (sans perte) par le compilateur ou forcée ou explicites (avec ou sans perte) par le programmeur.
+Les conversions peuvent être automatiques ou implicites (faites par le compilateur, avec ou sans perte) ou forcées ou explicites (demandées par le programmeur, avec ou sans perte).
 
 Les conversions d’ajustement de type automatique suivant la hiérarchie ci-dessous sont réalisées **sans perte** :
 
-1. char → short int → int → long → float → double → long double
-2. unsigned int → unsigned long → float → double → long double
+1. char → short int → int → long → long long
+2. float → double → long double
+3. unsigned int → unsigned long → unsigned long long
+
+Attention : la conversion d’un entier vers un flottant (par exemple long → float) peut tout de même perdre en précision.
 
 Une conversion implicite (automatique) peut donner lieu à un warning de la part du compilateur.
 
 Lorsqu’elle est forçée ou explicite, on utilise l’ **opérateur de** **_cast_** en précisant le type entre parenthèses devant la variable à convertir (C/C++) :(float)a qui permet de forcer la variable a en float.
 
-Les conversions forcées peuvent être des **conversions dégradantes (avec perte)**. Par exemple : int b = (int)2.5;. En effet, le _cast_ (int)b donnera 2 avec une perte de la partie décimale. Cela peut être un source d’erreur ( _bug_ ). Le cas le plus « classique » est 1 / 2 qui donne 0 et non pas 0.5, car 1 et
+Les conversions forcées peuvent être des **conversions dégradantes (avec perte)**. Par exemple : int b = (int)2.5;. En effet, le _cast_ (int)2.5 donnera 2 avec une perte de la partie décimale. Cela peut être un source d’erreur ( _bug_ ). Le cas le plus « classique » est 1 / 2 qui donne 0 et non pas 0.5, car 1 et
 2 sont des entiers ce qui provoque une division entière.
 
 La conversion peut être forcée par la lvalue: les opérateurs d'affectation (=, -=, +=...), appliqués à des valeurs de type numérique, provoquent la conversion de leur opérande de droite dans le type de leur opérande de gauche. Cette conversion forcée peut être "dégradante" (avec perte).
@@ -704,17 +707,39 @@ En C/C++, la mémoire pour stocker des variables est organisée en deux catégor
 
 2. le tas ( _heap_ )
 - Le tas ( _heap_ ) est l’autre **segment de mémoire utilisé lors de l’allocation dynamique** de mémoire durant l’exécution d’un programme informatique.
-- Sa taille est souvent considére comme illimitée mais elle est en limitée réalité.
+- Sa taille est souvent considérée comme illimitée mais elle est limitée en réalité.
 - Les fonctions malloc et free en C, permettent, respectivement, d’allouer et désallouer la mémoire sur le tas.
 - La mémoire allouée dans le tas doit être désallouée explicitement.
 
-_LIFO_, _Last In First Out_, _Dernier Entré - Premier  Sorti_ :. Il faut voir cet espace mémoire comme une pile d’assiettes où on a le droit d’empiler/dépiler qu’une seule assiette à la fois. Par contre on a le droit d’empiler des assiettes de taille différente. Lorsque l’on ajoute des assiettes on les empile par le haut, les unes au dessus des autres. Quand on les "dépile" on le fait en commençant aussi par le haut, soit par la dernière posée. Lorsqu’une valeur est dépilée elle est effacée de la mémoire.
+_LIFO_, _Last In First Out_, _Dernier Entré - Premier  Sorti_ : il faut voir cet espace mémoire comme une pile d’assiettes où on a le droit d’empiler/dépiler qu’une seule assiette à la fois. Par contre on a le droit d’empiler des assiettes de taille différente. Lorsque l’on ajoute des assiettes on les empile par le haut, les unes au dessus des autres. Quand on les "dépile" on le fait en commençant aussi par le haut, soit par la dernière posée. Lorsqu’une valeur est dépilée, sa place est simplement libérée (son contenu n’est plus utilisable).
 
-Fuite de mémoire: L'allocation dynamique dans le tas ne permet pas la désallocation automatique. Chaque allocation avec malloc() doit impérativement être libérée(détruite) avec free() sous peine de créer une fuite de mémoire. La fuite de mémoire est une zone mémoire qui a été allouée dans le tas par un programme qui a omis de la désallouer avant de se terminer. Cela rend la zone inaccessible à toute application y compris le système d'exploitation jusqu'au redémarrage du système. Si ce phénomène se produit trop fréquemment la mémoire se remplit de fuites et le système finit par tomber faute de mémoire.
+Fuite de mémoire: L'allocation dynamique dans le tas ne permet pas la désallocation automatique. Chaque allocation avec malloc() doit impérativement être libérée(détruite) avec free() sous peine de créer une fuite de mémoire. La fuite de mémoire est une zone mémoire qui a été allouée dans le tas par un programme qui a perdu son adresse ou omis de la désallouer. Cette zone reste inutilisable tant que le programme s'exécute (le système d'exploitation la récupère à la fin du processus). Si ce phénomène se produit trop fréquemment dans un programme qui tourne longtemps, la mémoire se remplit de fuites et le programme (voire le système) finit par tomber faute de mémoire.
 
+
+Exemple d’allocation dynamique en C :
+```C
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int *p = malloc(5 * sizeof(int)); // alloue un tableau de 5 entiers
+
+    if (p == NULL) // toujours tester le résultat de malloc
+        return EXIT_FAILURE;
+
+    for (int i = 0; i < 5; i++) {
+        p[i] = 0;
+        printf("p[%d] = %d\n", i, p[i]);
+    }
+    free(p); // libère la mémoire allouée
+
+    return EXIT_SUCCESS;
+}
+```
 
 Exemple d’allocation dynamique en C++:
-```C
+```cpp
 #include <iostream>
 #include <new>
 
@@ -732,7 +757,7 @@ int main ()
     // initialise le tableau avec des 0 (cf. la fonction memset)
     for ( int i=0; i<5; i++) {
         *(p2 + i) = 0; // les 2 écritures sont possibles
-        p2[i] = 0; // identique à la ligne précèdente
+        p2[i] = 0; // identique à la ligne précédente
         cout << "p2[" << i << "] = " << p2[i] << endl;
     }
     delete [] p2; // libère la mémoire allouée

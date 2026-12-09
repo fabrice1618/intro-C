@@ -68,7 +68,7 @@ printf("Hello world !\n"); // Affiche "Hello world !"
 
 - La fonction main de ce programme retourne la valeur 0 (return 0;) à celui qui l’a appelée. Comme main() est appelée par le “système”, il recevra cette valeur. Sur certains systèmes (Unix/Linux), elle peut servir à vérifier si le programme s’est exécuté correctement. Un zéro ( 0 ) indique alors que le programme s’est terminé avec succès (c’est une convention UNIX). Évidemment, une valeur différente de 0 indiquera que le programme a rencontré une erreur et sa valeur précisera alors le type de l’erreur.
 
-- En C, une ligne qui commence par un # fait référence à une **directive** du préprocesseur (ou de pré-compilation). Le préprocesseur ne traite pas des instructions C(donc pas de ";"). Ici, la directive #include <stdio.h> demande à l’ordinateur de rendre accessible (d’“inclure”) des fonctionnalités contenues dans un fichier nommé stdio.h. Ce fichier est fourni avec le compilateur. Un fichier inclus au moyen de #include porte l’extension.h . On l’appelle en-tête ( _header_ ) ou **fichier d’en-tête**.
+- En C, une ligne qui commence par un # fait référence à une **directive** du préprocesseur (ou de pré-compilation). Le préprocesseur ne traite pas des instructions C(donc pas de ";"). Ici, la directive #include <stdio.h> demande à l’ordinateur de rendre accessible (d’“inclure”) des fonctionnalités contenues dans un fichier nommé stdio.h. Ce fichier est fourni avec le compilateur. Un fichier inclus au moyen de #include porte l’extension .h. On l’appelle en-tête ( _header_ ) ou **fichier d’en-tête**.
 
 ## B - Compilation
 
@@ -76,7 +76,7 @@ C est un langage compilé. Cela signifie que, pour pouvoir exécuter un programm
 
 Ce que le programmeur écrit est le code source (ou programme source) et ce que l’ordinateur exécute s’appelle exécutable, code objet ou code machine.
 
-Vous allez constater que le compilateur est plutôt pointilleux sur la syntaxe! Comme tous les programmeurs, vous passerez beacoup de temps à chercher des erreurs dans du code source. Et la plupart de temps, le code contient des erreurs! Lorsque vous coderez, le compilateur risque parfois de vous agacer.
+Vous allez constater que le compilateur est plutôt pointilleux sur la syntaxe! Comme tous les programmeurs, vous passerez beaucoup de temps à chercher des erreurs dans du code source. Et la plupart du temps, le code contient des erreurs! Lorsque vous coderez, le compilateur risque parfois de vous agacer.
 Toutefois, il a généralement raison car vous avez certainement écrit quelque chose qui n’est pas défini précisément par la norme C et qu’il empêche de produire du code objet.
 
 - Le compilateur est dénué de bon sens et d’intelligence (il n’est pas humain) et il est donc très pointilleux. Prenez en compte les messages d’erreur et analysez les bien car souvenez-vous en bien le compilateur est “votre ami”, et peut-être le meilleur que vous ayez lorsque vous programmez.
@@ -199,7 +199,7 @@ fichier de définition des traductions
 ```bash
 $ gcc -o hello2 hello2.c say_hello.c
 $ ./hello2
-Bonjour monde !
+Bonjour monde!
 ```
 
 ### F3 - Pré-compilation :
@@ -309,7 +309,7 @@ $ gcc <fichier.o> -o <executable>
 // ou plusieurs fichiers :
 $ gcc <fichier1.o> <fichier2.o> <fichiern.o> -o <executable>
 // ou avec bibliothèque(s) ici m pour math :
-$ gcc -lm <fichier1.o> <fichier2.o> <fichiern.o> -o <executable>
+$ gcc <fichier1.o> <fichier2.o> <fichiern.o> -o <executable> -lm
 ```
 
 ### F7 - Execution :
@@ -358,7 +358,7 @@ Retenez cette règle : il faut toujours prendre un exemple extrêmement simple (
 
 Découvrir les outils et le langage simultanément est beaucoup plus difficile que de le faire un après l’autre.
 
-_Conclusion : cette approche consistant à simplifier l’apprentissage d’une tâche complexe en la décomposant en une suite d’étapes plus petites (et donc plus faicles à gérer) ne s’applique pas uniquement à la programmation et aux ordinateurs. Elle est courante et utile dans la plupart des domaines de l’existence, notamment dans ceux qui impliquent une compétence pratique._
+_Conclusion : cette approche consistant à simplifier l’apprentissage d’une tâche complexe en la décomposant en une suite d’étapes plus petites (et donc plus faciles à gérer) ne s’applique pas uniquement à la programmation et aux ordinateurs. Elle est courante et utile dans la plupart des domaines de l’existence, notamment dans ceux qui impliquent une compétence pratique._
 
 ```
 Descartes (mathématicien, physicien et philosophe français) dans le Discours de la méthode :
@@ -378,7 +378,7 @@ Descartes (mathématicien, physicien et philosophe français) dans le Discours d
 
 **Question 6.** Que permet de faire stdin?
 
-**Question 7.** Que permet de fairec stdout?
+**Question 7.** Que permet de faire stdout?
 
 **Question 8.** Que contient un fichier source?
 

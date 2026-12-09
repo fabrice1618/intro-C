@@ -55,6 +55,8 @@ Cette distinction ne se retrouve pas dans tous les langages de programmation! Le
 
 ## C - Les fonctions en C/C++
 
+Une fonction se manipule à l’aide de trois notions :
+
 - la **déclaration** qui est une instruction fournissant au compilateur un certain nombre d’informations concernant une fonction (qui déclare son existence). Il existe une forme recommandée dite **prototype** :
 
 ```C
@@ -76,7 +78,7 @@ int plus(int a, int b) { return a + b; }
 int res = plus(2, 2);
 ```
 
-La définition d’une fonction tient lieu de déclaration. Mais elle doit être "connue" avant son utilisation (un appel). Sinon, le compilateur gcc génèrera un message d’avertissement (warning) qui indiquera qu’il a lui-même fait une déclaration implicite de cette fonction (ce n’est pas une bonne chose).
+La définition d’une fonction tient lieu de déclaration. Mais elle doit être "connue" avant son utilisation (un appel). Sinon, le compilateur gcc génèrera un message d’avertissement (warning), ou une erreur avec les versions récentes (à partir de gcc 14), qui indiquera qu’il a lui-même fait une déclaration implicite de cette fonction (ce n’est pas une bonne chose).
 Par contre, le compilateur g++ génèrera une erreur :’...’ was not declared in this scope.
 
 + C / C ++ supporte la **récursivité**: c’est une technique qui permet à une fonction de s’auto-appeler. La récursivité est une manière simple et élégante de résoudre certains problèmes algorithmiques, notamment en mathématique, mais cela ne s’improvise pas!
@@ -113,10 +115,10 @@ Les déclarations de fonction sont placées dans des fichiers d’en-tête (head
 
 ```C
 // Le fichier d’en-tête temps.h
-#ifndef TEMPS_H /* si l’étiquette TEMPS_H n’est pas défini */
+#ifndef TEMPS_H /* si l’étiquette TEMPS_H n’est pas défini(e) */
 #define TEMPS_H /* alors on définit l’étiquette TEMPS_H */
 
-int calculeNombreDeSecondes( int heures, int minutes, int secondes)
+int calculeNombreDeSecondes( int heures, int minutes, int secondes);
 
 #endif /* finsi TEMPS_H */
 ```
@@ -132,8 +134,8 @@ Si vous voulez utiliser (i.e. appeler) une fonction, il faudra donc inclure le f
 int s = calculeNombreDeSecondes(1, 0, 0);
 ```
 
-Si vous créer vos propres fichiers d’en-tête, il est conseillé d’indiquer le nom du fichier entre guillemets ("temps.h") dans la directive de pré-compilation #include. Vous pourrez indiquer le chemin où se trouve vos propres fichiers d’en-tête avec l’option -I du compilateur gcc/g++. On n’utilisera pas
-les délimiteurs <> (#include <stdio.h>) qui sont réservés pour les fichiers d’en-tête systèmes. Dans ce cas, le compilateur connaît les chemins d’installation de ces fichers.
+Si vous créez vos propres fichiers d’en-tête, il est conseillé d’indiquer le nom du fichier entre guillemets ("temps.h") dans la directive de pré-compilation #include. Vous pourrez indiquer le chemin où se trouve vos propres fichiers d’en-tête avec l’option -I du compilateur gcc/g++. On n’utilisera pas
+les délimiteurs <> (#include <stdio.h>) qui sont réservés pour les fichiers d’en-tête systèmes. Dans ce cas, le compilateur connaît les chemins d’installation de ces fichiers.
 
 ```bash
 $ ls
@@ -158,7 +160,7 @@ int calculeNombreDeSecondes( int heures, int minutes, int secondes)
 }
 ```
 
-Attention à ne pas mettre de point-virgule à la fin du prototype! Si vous déclarer votre propre fonction, il vous faudra absolumment la définir si vous voulez passer l’étape de l’édition de lien (ld).
+Attention à ne pas mettre de point-virgule à la fin de l’en-tête de la définition (contrairement à la déclaration) ! Si vous déclarez votre propre fonction, il vous faudra absolument la définir si vous voulez passer l’étape de l’édition de lien (ld).
 Sinon, vous obtiendrez une erreur: undefined reference.
 
 Pour que la fonction puisse effectivement retourner une valeur, il faut qu’elle contienne une instruction composée du mot-clé return et de la valeur que l’on veut retourner. L’instruction return quitte la fonction et transmet la valeur qui suit au programme appelant.
@@ -300,8 +302,8 @@ int main()
 }
 ```
 
-Le tableau passé en paramètre a bien été modifié car la fonction raz() à travailler avec l’adresse du tableau. Les cases du tableau n’ont pas été recopiées et la fonction accède au tableau original. On rappelle qu’il n’existe pas de variable désignant un tableau comme un tout. Quand on déclare int t[2],
-t ne désigne pas l’ensemble du tableau mais l’adresse de la première case. t est une **constante de type pointeur** vers un int dont la valeur est &t[O], l’adresse du premier élément du tableau.
+Le tableau passé en paramètre a bien été modifié car la fonction raz() a travaillé avec l’adresse du tableau. Les cases du tableau n’ont pas été recopiées et la fonction accède au tableau original. On rappelle qu’il n’existe pas de variable désignant un tableau comme un tout. Quand on déclare int t[2],
+t ne désigne pas l’ensemble du tableau mais l’adresse de la première case. t est une **constante de type pointeur** vers un int dont la valeur est &t[0], l’adresse du premier élément du tableau.
 
 C’est une très bonne chose en fait car dans le cas d’un "gros tableau", on évite ainsi de recopier toutes les cases. Le passage par adresse sera beaucoup plus efficace et rapide.
 
@@ -318,7 +320,7 @@ On distingue différentes pratiques pour la convention du type de retour :
 
 Il ne faut jamais négliger ce type de code de retour lorsqu’on utilise une fonction. Prenons un exemple : vous appelez une fonction pour créer un répertoire (man 2 mkdir) puis une fonction pour copier un fichier dans ce répertoire. Si la création du répertoire échoue, cela ne sert à rien d’essayer de copier ensuite le fichier. La réussite (ou l’échec) de la première action conditionne l’exécution de la deuxième action. Si vous ne testez jamais les codes de retour de fonction, vous allez provoquer des cascades d’erreurs.
 
-Dans certaines situations extrêmes, vous risquer d’avoir besoin de sortir immédiatement du programme quelque soit l’endroit où vous êtes. Vous pouvez utiliser la fonction exit() qui termine normalement un programme en indiquant une valeur de retour. Évidemment, la fonction exit() ne revient jamais.
+Dans certaines situations extrêmes, vous risquez d’avoir besoin de sortir immédiatement du programme quelque soit l’endroit où vous êtes. Vous pouvez utiliser la fonction exit() qui termine normalement un programme en indiquant une valeur de retour. Évidemment, la fonction exit() ne revient jamais.
 
 Quitter un programme:
 ```C
@@ -409,7 +411,7 @@ int main( int argc, char **argv)
 ```
 
 ```C
-// Forme normalisée 2 eme forme:
+// Forme normalisée 2e forme:
 int main( int argc, char *argv[])
 {
 
@@ -460,7 +462,7 @@ La valeur de retour d’un programme
 ```C
 #include <stdio.h>
 
-// Exemple : on peut vérifier que l’on reçu le nombre suffisant d’arguments
+// Exemple : on peut vérifier que l’on a reçu le nombre suffisant d’arguments
 int main( int argc, char **argv)
 {
     if (argc < 2)
@@ -532,6 +534,7 @@ On utilisera le type va_list et les expressions va_start, va_arg et va_end pour 
 
 Nombre variable de paramètres:
 ```C
+#include <stdio.h>
 #include <stdarg.h>
 
 /* effectue la somme de compte flottants (float ou double) et la renvoie dans un double */
@@ -588,8 +591,8 @@ printf("%d\n", (*pf)(3, 5)); // affiche 8
 
 ## N - Programmation modulaire
 
-Le découpage en fonctions d’un programme permet la programmation modulaire :
-Par la suite, un utilitaire comme make permettra d’automatiser la fabrication de programme. Il utilise un fichier de configuration appelé _makefile_ qui porte souvent le nom de Makefile. Ce fichier décrit des cibles (qui sont souvent des fichiers, mais pas toujours), de quelles autres cibles elles dépendent, et par
+Le découpage en fonctions d’un programme permet la programmation modulaire : chaque module (un fichier .c et son en-tête .h) est compilé séparément.
+Un utilitaire comme make permettra d’automatiser la fabrication de programme. Il utilise un fichier de configuration appelé _makefile_ qui porte souvent le nom de Makefile. Ce fichier décrit des cibles (qui sont souvent des fichiers, mais pas toujours), de quelles autres cibles elles dépendent, et par
 quelles actions (des commandes) y parvenir. Au final, le fichier Makefile contient l’ensemble des règles de fabrication du programme :
 
 Exemple de fichier Makefile :
@@ -603,16 +606,16 @@ TARGET := calculTemps
 all: $(TARGET)
 
 main.o: main.c temps.h
-    $(CC) -o $@ -c $<
+	$(CC) -o $@ -c $<
 
 temps.o: temps.c temps.h
-    $(CC) -o $@ -c $<
+	$(CC) -o $@ -c $<
 
 $(TARGET): main.o temps.o
-    $(CC) -o $(TARGET) $^
+	$(CC) -o $(TARGET) $^
 
 clean:
-    $(RM) -f $(TARGET) *.o *~
+	$(RM) -f $(TARGET) *.o *~
 ```
 
 La fabrication de l’exécutable est assurée ensuite par l’utilitaire make:
@@ -639,6 +642,6 @@ Descartes (mathématicien, physicien et philosophe français) dans le Discours d
 
 **Question 32.** Comment s’appelle une fonction qui ne retourne aucun résultat?
 
-**Question 33.** Citer les trois types de passage de paramètres?
+**Question 33.** Citer les deux types de passage de paramètres utilisés en C?
 
-**Question 34.** Donner la déclation d’une fonction foo qui reçoit en paramètres un tableau d’entiers et le nombre d’éléments qu’il contient et qui retourne la somme de ces élèments.
+**Question 34.** Donner la déclaration d’une fonction foo qui reçoit en paramètres un tableau d’entiers et le nombre d’éléments qu’il contient et qui retourne la somme de ces éléments.

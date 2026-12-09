@@ -43,7 +43,7 @@ Pour déclarer une structure, on utilise le mot clé struct suivi d’une liste 
 
 Exemple de déclaration d’un type structuré:
 ```C
-// Déclaration d’une type struct Date :
+// Déclaration d’un type struct Date :
 struct Date
 {
     int jour;
@@ -66,7 +66,7 @@ En C, le type s’appelle en fait struct Date. On préfère souvent créer un sy
 
 Un synonyme de type structuré:
 ```C
-// Déclaration d’une type struct Date :
+// Déclaration d’un type struct Date :
 struct Date
 {
     int jour,
@@ -99,9 +99,9 @@ Initialisation d’une structure:
 // Une variable de type Date :
 Date naissanceMarie = {7, 11, 1867}; // initialisation de la structure naissanceMarie
 
-printf("La structure struct Date occupe une taille de %d octets\n", sizeof (struct Date));
+printf("La structure struct Date occupe une taille de %zu octets\n", sizeof (struct Date));
 ```
-La taille d’une structure est la somme des tailles de tous les objets qui la compose (cf.sizeof()). Dans notre exemple, la structure aura une taille de 3 × 4 (int) soit 12 octets.
+La taille d’une structure est la somme des tailles de tous les objets qui la composent, car le compilateur peut ajouter des octets de remplissage (padding) pour l’alignement (cf. sizeof()). Dans notre exemple, la structure aura une taille de 3 × 4 (int) soit 12 octets.
 
 ### A3 - Accès aux membres
 
@@ -129,7 +129,7 @@ printf("Marie Curie est née le %02d/%02d/%4d\n",
 
 // Ou :
 printf("Marie Curie est née le %02d/%02d/%4d\n", 
-    (*p_naissanceMarie).jour->jour, 
+    (*p_naissanceMarie).jour, 
     (*p_naissanceMarie).mois, 
     (*p_naissanceMarie).annee);
 ```
@@ -153,7 +153,7 @@ Il est aussi possible d’affecter des structures de même type entre elles. Dan
 struct Date naissanceMarie = {7, 11, 1867};
 struct Date copie;
 
-copie = uneDate;
+copie = naissanceMarie;
 ```
 
 Ainsi, lorsque vous prenez une structure en paramètre d’une fonction, la valeur donnée à l’appel de la fonction est copiée dans l’emplacement mémoire du paramètre. Le paramètre a ainsi son propre emplacement mémoire. Si la structure est très grosse, appeler la fonction va donc nécessiter un espace supplémentaire, et une copie qui peut prendre du temps. Pour éviter cela, on pourra utiliser un **passage par adresse** en C/C++.
@@ -171,7 +171,7 @@ struct Date t[100]; // 100 éléments de type struct Date
 Date t[100]; // 100 éléments de type Date
 
 // Chaque élément du tableau est de type Date :
-for (i=0<100;i++)
+for (int i=0; i<100; i++)
     printf("%02d/%02d/%4d\n", t[i].jour, t[i].mois, t[i].annee);
 ```
 
@@ -182,7 +182,7 @@ Une des utilisations fréquentes des structures, est de créer des listes de str
 ```
 struct personne
 {
-    ... **/* les différents membres */**
+    ... /* les différents membres */
 
     struct personne *suivant;
 };
@@ -220,7 +220,7 @@ union [etiquette] {
 } [identificateur];
 ```
 
-Exemple : On va déclarer une union pour conserver la valeur d’une mesure issue d’un capteur générique, qui peut par exemple fournir une mesure sous forme d’un char(-128 à +127), d’un int(-2147483648 à 2147483647) ou d’un float. valeurCapteur pourra, à tout moment, contenir soit un entier,soit un réel,soit un caractère.
+Exemple : On va déclarer une union pour conserver la valeur d’une mesure issue d’un capteur générique, qui peut par exemple fournir une mesure sous forme d’un char(-128 à +127), d’un int(-2147483648 à 2147483647) ou d’un float. valeurCapteur pourra, à tout moment, contenir soit un entier, soit un réel, soit un caractère.
 
 ```C
 union mesureCapteur
@@ -231,7 +231,7 @@ union mesureCapteur
 } valeurCapteur;
 ```
 
-La taille mémoire de la variable valeurCapteur est égale à la taille mémoire du plus grand type qu’elle contient (ici c’est float).
+La taille mémoire de la variable valeurCapteur est égale à la taille mémoire du plus grand type qu’elle contient (ici int et float, soit 4 octets).
 
 Utilisation d’une union:
 
@@ -256,7 +256,7 @@ int main()
     printf("La température du moteur est de %.1f °C\n", temperatureMoteur.fVal);
     printf("La vitesse du vent est de %d km/h\n", vitesseVent.cVal);
 
-    printf("Le type Capteur occupe une taille de %d octets\n", sizeof (Capteur));
+    printf("Le type Capteur occupe une taille de %zu octets\n", sizeof (Capteur));
 
     return 0;
 }
@@ -292,11 +292,13 @@ Si on reprend le type structuré Date, on peut maintenant décomposer ce type en
 
 Le champ de bits Date:
 ```C
+#include <stdio.h>
+
 struct Date
 {
-    unsigned short jour : 5; // 2^5 = 0-32 soit de 1 à 31
-    unsigned short mois : 4; // 2^4 = 0-16 soit de 1 à 12
-    unsigned short annee : 7; // 2^7 = 0-128 soit de 0 à 99 (sans les siècles)
+    unsigned short jour : 5; // 2^5 = 32 valeurs (0 à 31) donc de 1 à 31
+    unsigned short mois : 4; // 2^4 = 16 valeurs (0 à 15) donc de 1 à 12
+    unsigned short annee : 7; // 2^7 = 128 valeurs (0 à 127) donc de 0 à 99 (sans les siècles)
 };
 
 int main ( int argc, char **argv)
@@ -318,13 +320,12 @@ int main ( int argc, char **argv)
         naissanceThompson.mois, 
         naissanceThompson.annee);
 
-    printf( "La structure champs de bits date occupe une taille de %d octets\n", sizeof (struct date) );
+    printf( "La structure champs de bits date occupe une taille de %zu octets\n", sizeof (struct Date) );
     return 0;
 }
 ```
 
 ```
-Dennis Ritchie est né le 09/09/41
 Dennis Ritchie est né le 09/09/41
 Dennis Ritchie est mort le 12/10/11
 Ken Thompson est né le 04/02/43
@@ -343,12 +344,12 @@ Rob Pike (ancien chercheur des Laboratoires Bell et maintenant ingénieur chez G
 « Règle n°5 : Les données prévalent sur le code. Si vous avez conçu la structure des données appropriée et bien organisé le tout, les algorithmes viendront d’eux-mêmes. La structure des données est le coeur de la programmation, et non pas les algorithmes. »
 ```
 
-**Question 36.** Donner la déclaration d’une structure Voiture qui possède les champs suivants : la capacité du réservoir et le nombre de chevaux fiscaux?
+**Question 35.** Donner la déclaration d’une structure Voiture qui possède les champs suivants : la capacité du réservoir et le nombre de chevaux fiscaux?
 
-**Question 37.** Quelle est la taille en octets d’une structure qui contient 2 champs : un entier (int) et un flottant (float)?
+**Question 36.** Quelle est la taille en octets d’une structure qui contient 2 champs : un entier (int) et un flottant (float)?
 
-**Question 38.** Quelle est la taille en octets d’une union qui contient 2 champs : un entier (int) et un flottant (float)?
+**Question 37.** Quelle est la taille en octets d’une union qui contient 2 champs : un entier (int) et un flottant (float)?
 
-**Question 39.** Donner la déclaration d’un type énuméré CouleurCarte pour les quatres couleurs de cartes à jouer?
+**Question 38.** Donner la déclaration d’un type énuméré CouleurCarte pour les quatre couleurs de cartes à jouer?
 
-**Question 40.** Peut-on réaliser des tableaux de structures? Peut-on réaliser des structures qui contiennent des tableaux?
+**Question 39.** Peut-on réaliser des tableaux de structures? Peut-on réaliser des structures qui contiennent des tableaux?
